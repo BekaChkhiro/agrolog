@@ -1,0 +1,937 @@
+<%- include('partials/header', { title: 'Services - Agrolog',
+    description: "Explore Agrolog's services: QR Codes, Temperature Control, Weather Stations, and more." }) %>
+
+<style>
+    :root {
+        --primary-color: #114634;
+        --primary-dark: #0d3528;
+        --accent-color: #67803d;
+        --secondary-color: #344665;
+        --text-dark: #1a1a2e;
+        --text-muted: #64748b;
+        --bg-light: #f8fafc;
+        --bg-subtle: #f1f5f9;
+        --border-light: #e2e8f0;
+        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        --card-hover-shadow: 0 20px 40px rgba(17, 70, 52, 0.12);
+        --transition-fast: 0.2s ease;
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+
+    /* Hero Section */
+    .services-hero {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--secondary-color) 100%);
+        padding: 5rem 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .services-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 1;
+    }
+
+    .services-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100px;
+        background: var(--bg-light);
+        border-radius: 50% 50% 0 0;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        animation: fadeDown 0.6s ease-out;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-badge i {
+        font-size: 1rem;
+    }
+
+    .services-hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        letter-spacing: -0.03em;
+        animation: fadeUp 0.8s ease-out;
+        position: relative;
+        z-index: 1;
+    }
+
+    .services-hero h1 span {
+        background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .services-hero p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.85);
+        animation: fadeUp 0.8s ease-out 0.1s both;
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* Stats Row */
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2.5rem;
+        animation: fadeUp 0.8s ease-out 0.2s both;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-stat {
+        text-align: center;
+    }
+
+    .hero-stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+        line-height: 1;
+    }
+
+    .hero-stat-label {
+        font-size: 0.8125rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Main Content */
+    .services-main {
+        background: var(--bg-light);
+        padding: 3rem 0 5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Sidebar */
+    .services-sidebar {
+        position: sticky;
+        top: 100px;
+        animation: fadeUp 0.6s ease-out;
+    }
+
+    .sidebar-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-light);
+    }
+
+    .sidebar-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+        padding-left: 1rem;
+    }
+
+    .services-sidebar .list-group-item {
+        border: none;
+        border-left: 3px solid transparent;
+        background: transparent;
+        padding: 1rem 1.25rem;
+        transition: var(--transition-smooth);
+        font-weight: 500;
+        font-size: 0.9375rem;
+        color: var(--text-muted);
+        border-radius: 0 10px 10px 0;
+        margin-bottom: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .services-sidebar .list-group-item i {
+        font-size: 1.125rem;
+        width: 24px;
+        text-align: center;
+    }
+
+    .services-sidebar .list-group-item:hover {
+        background: var(--bg-subtle);
+        border-left-color: var(--accent-color);
+        color: var(--primary-color);
+        transform: translateX(4px);
+    }
+
+    .services-sidebar .list-group-item.active {
+        background: linear-gradient(135deg, rgba(17, 70, 52, 0.08) 0%, rgba(103, 128, 61, 0.05) 100%);
+        border-left-color: var(--primary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+
+    .services-sidebar .list-group-item.active i {
+        color: var(--accent-color);
+    }
+
+    /* Service Card */
+    .service-card {
+        background: white;
+        border-radius: 20px;
+        padding: 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-light);
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.6s ease-out;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .service-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        opacity: 0;
+        transition: var(--transition-smooth);
+    }
+
+    .service-card:hover::before {
+        opacity: 1;
+    }
+
+    .service-image {
+        border-radius: 16px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-light) 100%);
+        position: relative;
+    }
+
+    .service-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, transparent 60%, rgba(17, 70, 52, 0.05) 100%);
+        pointer-events: none;
+    }
+
+    .service-image img {
+        transition: transform 0.5s ease;
+        width: 100%;
+    }
+
+    .service-card:hover .service-image img {
+        transform: scale(1.05);
+    }
+
+    /* Badges */
+    .service-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--accent-color) 0%, #7a9445 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 4px 12px rgba(103, 128, 61, 0.3);
+    }
+
+    .service-badge i {
+        font-size: 0.875rem;
+    }
+
+    .coming-soon-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--secondary-color) 0%, #445577 100%);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 4px 12px rgba(52, 70, 101, 0.3);
+    }
+
+    /* Service Title */
+    .service-title {
+        color: var(--primary-color);
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .service-lead {
+        color: var(--text-muted);
+        font-size: 1.0625rem;
+        margin-bottom: 1.75rem;
+        line-height: 1.6;
+    }
+
+    /* Section Label */
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+    }
+
+    .section-label::before {
+        content: '';
+        width: 20px;
+        height: 2px;
+        background: var(--accent-color);
+        border-radius: 1px;
+    }
+
+    /* Feature List */
+    .feature-list {
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-list li {
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--border-light);
+        color: var(--text-dark);
+        font-size: 0.9375rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: var(--transition-fast);
+    }
+
+    .feature-list li:hover {
+        padding-left: 0.5rem;
+        background: linear-gradient(90deg, rgba(103, 128, 61, 0.05) 0%, transparent 100%);
+    }
+
+    .feature-list li:last-child {
+        border-bottom: none;
+    }
+
+    .feature-list .bi-check-circle-fill {
+        color: var(--accent-color);
+        font-size: 1.125rem;
+        flex-shrink: 0;
+    }
+
+    /* Pricing Card */
+    .pricing-section {
+        margin-top: 2rem;
+    }
+
+    .pricing-card {
+        background: linear-gradient(135deg, var(--bg-light) 0%, white 100%);
+        border-radius: 14px;
+        padding: 1.5rem;
+        border-left: 4px solid var(--primary-color);
+        margin-bottom: 1rem;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .pricing-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100px;
+        height: 100px;
+        background: radial-gradient(circle, rgba(17, 70, 52, 0.03) 0%, transparent 70%);
+        border-radius: 50%;
+        transform: translate(30%, -30%);
+    }
+
+    .pricing-card:hover {
+        transform: translateX(8px);
+        box-shadow: 0 8px 24px rgba(17, 70, 52, 0.08);
+    }
+
+    .pricing-card:nth-child(even) {
+        border-left-color: var(--accent-color);
+    }
+
+    .pricing-card .plan-name {
+        color: var(--primary-color);
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .pricing-card .plan-desc {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .pricing-card .price {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--text-dark);
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .pricing-card .price small {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-muted);
+    }
+
+    /* Action Button */
+    .btn-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--accent-color) 0%, #7a9445 100%);
+        border: none;
+        padding: 0.875rem 1.75rem;
+        border-radius: 12px;
+        font-weight: 600;
+        color: white;
+        transition: var(--transition-smooth);
+        font-size: 0.9375rem;
+        box-shadow: 0 4px 16px rgba(103, 128, 61, 0.3);
+    }
+
+    .btn-action:hover {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(17, 70, 52, 0.3);
+    }
+
+    .btn-action i {
+        transition: transform var(--transition-fast);
+    }
+
+    .btn-action:hover i {
+        transform: translateX(4px);
+    }
+
+    /* Info Alert */
+    .info-box {
+        background: linear-gradient(135deg, rgba(17, 70, 52, 0.06) 0%, rgba(103, 128, 61, 0.04) 100%);
+        border: 1px solid rgba(17, 70, 52, 0.1);
+        border-radius: 14px;
+        padding: 1.25rem 1.5rem;
+        margin-top: 1.75rem;
+        font-size: 0.9375rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .info-box i {
+        color: var(--accent-color);
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        margin-top: 0.125rem;
+    }
+
+    .info-box strong {
+        color: var(--primary-color);
+    }
+
+    /* Coming Soon Card */
+    .coming-soon-card {
+        text-align: center;
+        padding: 3rem 2rem;
+    }
+
+    .coming-soon-card .service-image {
+        max-width: 300px;
+        margin: 0 auto 2rem;
+        border-radius: 20px;
+    }
+
+    .coming-soon-card .service-title {
+        font-size: 1.5rem;
+    }
+
+    .coming-soon-card .service-lead {
+        max-width: 400px;
+        margin: 0 auto 1rem;
+    }
+
+    .coming-soon-features {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .coming-soon-feature {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--bg-subtle);
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        border: 1px solid var(--border-light);
+    }
+
+    .coming-soon-feature i {
+        color: var(--secondary-color);
+    }
+
+    /* Notify Button */
+    .btn-notify {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        border: 2px solid var(--secondary-color);
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        color: var(--secondary-color);
+        transition: var(--transition-smooth);
+        font-size: 0.875rem;
+        margin-top: 1.5rem;
+    }
+
+    .btn-notify:hover {
+        background: var(--secondary-color);
+        color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+        .services-hero {
+            padding: 4rem 0 3rem;
+        }
+
+        .services-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .hero-stats {
+            gap: 2rem;
+        }
+
+        .services-sidebar {
+            position: relative;
+            top: 0;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-card {
+            padding: 1rem;
+        }
+
+        .services-sidebar .list-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .services-sidebar .list-group-item {
+            border-left: none;
+            border-bottom: 2px solid transparent;
+            padding: 0.625rem 1rem;
+            font-size: 0.8125rem;
+            border-radius: 8px;
+            margin-bottom: 0;
+        }
+
+        .services-sidebar .list-group-item:hover {
+            transform: none;
+        }
+
+        .services-sidebar .list-group-item.active {
+            border-bottom-color: var(--primary-color);
+            border-left: none;
+            background: rgba(17, 70, 52, 0.08);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .services-hero {
+            padding: 3rem 0 2.5rem;
+        }
+
+        .services-hero h1 {
+            font-size: 1.875rem;
+        }
+
+        .services-hero p {
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .hero-stat-value {
+            font-size: 1.5rem;
+        }
+
+        .service-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+
+        .service-title {
+            font-size: 1.375rem;
+        }
+
+        .pricing-card {
+            padding: 1.25rem;
+        }
+
+        .pricing-card .price {
+            font-size: 1.25rem;
+        }
+    }
+</style>
+
+<div class="services-hero">
+    <div class="container position-relative">
+        <span class="hero-badge">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+            Complete IoT Platform
+        </span>
+        <h1><span>Our Services</span></h1>
+        <p>Comprehensive solutions designed for modern agriculture and wine production</p>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">6</div>
+                <div class="hero-stat-label">Solutions</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">24/7</div>
+                <div class="hero-stat-label">Monitoring</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">100%</div>
+                <div class="hero-stat-label">EU Compliant</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="services-main">
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar Navigation -->
+            <div class="col-lg-3 mb-4">
+                <div class="services-sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-title">Browse Services</div>
+                        <div class="list-group">
+                            <a class="list-group-item list-group-item-action active" data-bs-toggle="list" href="#qr-codes">
+                                <i class="bi bi-qr-code"></i> QR Codes
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#temperature">
+                                <i class="bi bi-thermometer-half"></i> Temperature Control
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#weather">
+                                <i class="bi bi-cloud-sun"></i> Weather Station
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#disease">
+                                <i class="bi bi-bug"></i> Disease Forecast
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#treatment">
+                                <i class="bi bi-droplet"></i> Treatment Control
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#haccp">
+                                <i class="bi bi-clipboard-check"></i> HACCP
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-lg-9">
+                <div class="tab-content">
+
+                    <!-- QR Codes -->
+                    <div class="tab-pane fade show active" id="qr-codes">
+                        <div class="service-card">
+                            <span class="service-badge">
+                                <i class="bi bi-check-circle-fill"></i> AVAILABLE NOW
+                            </span>
+                            <div class="row align-items-center">
+                                <div class="col-md-4 mb-4 mb-md-0">
+                                    <div class="service-image">
+                                        <img src="/images/q.png" alt="QR Codes" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h2 class="service-title">QR Code Generator</h2>
+                                    <p class="service-lead">EU-compliant e-labels for wine producers. Generate smart QR codes that provide complete product information in 24 languages.</p>
+
+                                    <span class="section-label">Key Benefits</span>
+                                    <ul class="feature-list list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill"></i> Automatic nutritional value calculation</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> 24 EU language translations</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> EU Regulation 2021/2117 compliant</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> No lab analysis required</li>
+                                    </ul>
+
+                                    <div class="info-box">
+                                        <i class="bi bi-lightbulb-fill"></i>
+                                        <div>
+                                            <strong>Smart Solution:</strong> Our system calculates nutritional values automatically, saving you time and money on laboratory analysis.
+                                        </div>
+                                    </div>
+
+                                    <a href="/my_QR_codes" class="btn btn-action mt-4">
+                                        Get Started <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature Control -->
+                    <div class="tab-pane fade" id="temperature">
+                        <div class="service-card">
+                            <span class="service-badge">
+                                <i class="bi bi-check-circle-fill"></i> AVAILABLE NOW
+                            </span>
+                            <div class="row align-items-center">
+                                <div class="col-md-4 mb-4 mb-md-0">
+                                    <div class="service-image">
+                                        <img src="/images/tc.png" alt="Temperature Control" class="img-fluid">
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <h2 class="service-title">Temperature Control</h2>
+                                    <p class="service-lead">Remote monitoring solution for cellars, tanks & warehouses. Track temperature in real-time from anywhere.</p>
+
+                                    <span class="section-label">Features</span>
+                                    <ul class="feature-list list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill"></i> Real-time monitoring dashboard</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Smartphone control & alerts</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Historical data & analytics</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Integration with existing systems</li>
+                                    </ul>
+
+                                    <div class="pricing-section">
+                                        <span class="section-label">Pricing Plans</span>
+                                        <div class="pricing-card">
+                                            <div class="plan-name">Basic Module</div>
+                                            <div class="plan-desc">30 sensors + 1 year subscription</div>
+                                            <div class="price">3,000 GEL <small>/ Renewal: 500 GEL/year</small></div>
+                                        </div>
+                                        <div class="pricing-card">
+                                            <div class="plan-name">Turnkey Solution</div>
+                                            <div class="plan-desc">Complete installation with equipment</div>
+                                            <div class="price">From 15,000 GEL</div>
+                                        </div>
+                                    </div>
+
+                                    <a href="/cellar" class="btn btn-action mt-3">
+                                        View Dashboard <i class="bi bi-speedometer2"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Station -->
+                    <div class="tab-pane fade" id="weather">
+                        <div class="service-card coming-soon-card">
+                            <span class="coming-soon-badge">
+                                <i class="bi bi-clock-fill"></i> COMING SOON
+                            </span>
+                            <div class="service-image">
+                                <img src="/images/wms.png" alt="Weather Station" class="img-fluid">
+                            </div>
+                            <h2 class="service-title">Weather Monitoring Station</h2>
+                            <p class="service-lead">Site-specific weather forecasts and environmental insights for your vineyard or farm.</p>
+                            <p class="text-muted">Our proprietary weather station will provide real-time environmental data and disease outbreak predictions.</p>
+
+                            <div class="coming-soon-features">
+                                <span class="coming-soon-feature"><i class="bi bi-thermometer-half"></i> Temperature</span>
+                                <span class="coming-soon-feature"><i class="bi bi-moisture"></i> Humidity</span>
+                                <span class="coming-soon-feature"><i class="bi bi-wind"></i> Wind Speed</span>
+                                <span class="coming-soon-feature"><i class="bi bi-cloud-rain"></i> Precipitation</span>
+                            </div>
+
+                            <button class="btn btn-notify">
+                                <i class="bi bi-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Disease Forecast -->
+                    <div class="tab-pane fade" id="disease">
+                        <div class="service-card coming-soon-card">
+                            <span class="coming-soon-badge">
+                                <i class="bi bi-clock-fill"></i> COMING SOON
+                            </span>
+                            <div class="service-image">
+                                <img src="/images/mfs.png" alt="Disease Forecast" class="img-fluid">
+                            </div>
+                            <h2 class="service-title">Disease Forecast System</h2>
+                            <p class="service-lead">Predict and prevent crop diseases before they spread.</p>
+                            <p class="text-muted">Advanced AI-powered system to predict disease risks and provide timely treatment recommendations.</p>
+
+                            <div class="coming-soon-features">
+                                <span class="coming-soon-feature"><i class="bi bi-cpu"></i> AI-Powered</span>
+                                <span class="coming-soon-feature"><i class="bi bi-graph-up"></i> Risk Analysis</span>
+                                <span class="coming-soon-feature"><i class="bi bi-bell"></i> Early Alerts</span>
+                                <span class="coming-soon-feature"><i class="bi bi-journal-medical"></i> Treatment Guide</span>
+                            </div>
+
+                            <button class="btn btn-notify">
+                                <i class="bi bi-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Treatment Control -->
+                    <div class="tab-pane fade" id="treatment">
+                        <div class="service-card coming-soon-card">
+                            <span class="coming-soon-badge">
+                                <i class="bi bi-clock-fill"></i> COMING SOON
+                            </span>
+                            <div class="service-image">
+                                <img src="/images/tcs.png" alt="Treatment Control" class="img-fluid">
+                            </div>
+                            <h2 class="service-title">Treatment Control</h2>
+                            <p class="service-lead">Monitor chemical treatments in real-time.</p>
+                            <p class="text-muted">Track spraying processes, chemical usage, and expenditure with automated logging and reporting.</p>
+
+                            <div class="coming-soon-features">
+                                <span class="coming-soon-feature"><i class="bi bi-droplet"></i> Chemical Tracking</span>
+                                <span class="coming-soon-feature"><i class="bi bi-calendar-check"></i> Schedule</span>
+                                <span class="coming-soon-feature"><i class="bi bi-cash-stack"></i> Cost Analysis</span>
+                                <span class="coming-soon-feature"><i class="bi bi-file-earmark-text"></i> Reports</span>
+                            </div>
+
+                            <button class="btn btn-notify">
+                                <i class="bi bi-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HACCP -->
+                    <div class="tab-pane fade" id="haccp">
+                        <div class="service-card coming-soon-card">
+                            <span class="coming-soon-badge">
+                                <i class="bi bi-clock-fill"></i> COMING SOON
+                            </span>
+                            <div class="service-image">
+                                <img src="/images/haccps.png" alt="HACCP" class="img-fluid">
+                            </div>
+                            <h2 class="service-title">HACCP Implementation</h2>
+                            <p class="service-lead">Automated compliance and traceability.</p>
+                            <p class="text-muted">Streamline HACCP procedures with automated logs, comprehensive reporting, and full audit trail.</p>
+
+                            <div class="coming-soon-features">
+                                <span class="coming-soon-feature"><i class="bi bi-shield-check"></i> Compliance</span>
+                                <span class="coming-soon-feature"><i class="bi bi-journal-check"></i> Auto Logs</span>
+                                <span class="coming-soon-feature"><i class="bi bi-diagram-3"></i> Traceability</span>
+                                <span class="coming-soon-feature"><i class="bi bi-file-earmark-check"></i> Audit Ready</span>
+                            </div>
+
+                            <button class="btn btn-notify">
+                                <i class="bi bi-bell"></i> Notify Me
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>

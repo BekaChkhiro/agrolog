@@ -1,0 +1,38 @@
+<table border="1" cellpadding="6" cellspacing="0" style="font-family: monospace; font-size: 14px;">
+  <thead>
+    <tr>
+      <th>id</th>
+      <th>device_id</th>
+      <th>timestamp</th>
+      <th>temperature</th>
+      <th>humidity</th>
+      <th>pressure</th>
+      <th>dew_point</th>
+      <th>rain_mm</th>
+      <th>battery</th>
+      <th>other_2</th>
+      <th>downyMildew</th>
+      <th>powderyMildew</th>
+      <th>notification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% data.forEach(row => { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><%= row.device_id %></td>
+        <td><%= row.timestamp %></td>
+        <td><%= row.temperature %></td>
+        <td><%= row.humidity %></td>
+        <td><%= row.pressure %></td>
+        <td><%= row.dew_point %></td>
+        <td><%= row.rain_mm %></td>
+        <td><%= row.battery %></td>
+        <td><%= row.other_2 %></td>
+        <td><%= row.downyMildew %></td>
+        <td><%= row.powderyMildew %></td>
+        <td><%= row.notification %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,584 @@
+<%- include('partials/header') %>
+
+<style>
+/* Existing styles */
+/* Styling for qvevri title */
+.qvevri-title {
+  background-color: maroon;
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center; /* Center align qvevri title */
+}
+
+/* Styling for qvevri form */
+.qvevri-form {
+  background-color: #f0f8ff;
+  border-radius: 10px;
+  padding: 10px; /* Increased padding for better spacing */
+  margin-bottom: 20px; /* Adjust margin as needed */
+}
+
+/* Styling for temperature circle */
+.temp-circle {
+  background-color: green; /* Green background color */
+  color: white; /* White text color */
+  border: 3px solid green;
+  border-radius: 50%; /* Circle border radius */
+  display: flex;
+  height: 60px;
+  width: 100px; /* Make it a perfect circle */
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto; /* Center horizontally */
+  margin-bottom: 10px; /* Reduce margin to move the circle up */
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px; /* Increased gap for better spacing */
+}
+
+.grid-item {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  padding: 10px; /* Increased padding for better spacing */
+}
+
+
+.btn {
+  background-color: #007ad2; /* Change 'blue' to your desired primary color */
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: white; /* Text color */
+  text-decoration: none; /* Remove underline */
+  display: inline-block; /* Ensure inline block */
+  text-align: center; /* Center align text */
+}
+
+.btn:hover {
+  background-color: #0056b3; /* Darker hover color */
+}
+
+.tank {
+  width: 150px;
+  height: 200px;
+  background-color: #c0c0c0;
+  border: 2px solid #808080;
+  border-radius: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Lid of the tank */
+.tank::before {
+  content: "";
+  width: 80px;
+  height: 20px;
+  background-color: #c0c0c0;
+  border: 2px solid #808080;
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Left leg of the tank */
+.tank .left-leg,
+.tank .right-leg {
+  width: 20px;
+  height: 30px;
+  background-color: #808080;
+  position: absolute;
+  bottom: -30px;
+  transform-origin: bottom center;
+}
+
+.tank .left-leg::before,
+.tank .right-leg::before {
+  content: "";
+  width: 20px;
+  height: 10px;
+  background-color: #808080;
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+}
+
+.tank .left-leg {
+  left: 20%;
+}
+
+.tank .right-leg {
+  right: 20%;
+}
+
+.amphora {
+  width: 120px;
+  height: 160px;
+  background-color: #d39c67; /* Terracotta color */
+  border-radius: 65px 65px 65px 65px; /* Adjusted for a more narrow bottom */
+  margin: 50px auto; /* Center the amphora */
+  position: relative;
+}
+.amphora::after {
+  content: "";
+  position: absolute;
+  bottom: -4px; /* Adjust the value to move the triangle down */
+  left: 50%;
+  transform: translateX(-50%) rotate(0deg);
+  width: 100px; /* Adjust width as needed */
+  height: 100px; /* Adjust height as needed */
+  background-color: #d39c67; /* Color of the ellipse */
+  border-radius: 90%; /* Creates a circular shape */
+  
+}
+
+
+.ellipse {
+  width: 100px; /* Adjust width as needed */
+  height: 50px; /* Adjust height as needed */
+  background-color: #d39c67; /* Terracotta color */
+  clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+  border-bottom-left-radius: 50%; /* Rounded bottom left corner */
+  border-bottom-right-radius: 50%; /* Rounded bottom right corner */
+}
+
+.neck {
+  width: 80px; /* Adjust width as needed */
+  height: 40px; /* Adjust height as needed */
+  border-left: 20px solid transparent; /* Left side */
+  border-right: 20px solid transparent; /* Right side */
+  border-top: 30px solid #d39c67; /* Top side */
+  position: absolute;
+  top: -15px; /* Adjust to move up */
+  left: 20px; /* Adjust to move right */
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-bottom: 2px solid black;
+  padding-bottom: 10px;
+  margin-bottom: 20px; /* Adjusted margin for better spacing */
+  text-align: center; /* Center the text */
+  width: 100%; /* Full width */
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 160px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%; /* Position above the text */
+  left: 50%;
+  margin-left: -80px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hidden-form {
+  display: none;
+  margin-top: 63px;
+  text-align: center;
+}
+
+.hidden-form input {
+  margin: -10px;
+  padding: 0px; /* Increased padding for better spacing */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 145px; /* Adjusted width for better input control */
+}
+
+.tank-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 20px;
+  gap: 40px; /* Space between tanks */
+}
+
+
+
+.qvevri-title {
+  color: maroon; /* Maroon color for the text */
+  font-size: 16px;
+  margin: 0;
+  position: absolute; /* Position the title within the tank */
+  top: -22px; /* Adjust top position */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Center horizontally */
+  background-color: transparent; /* Ensure no background */
+  padding: 0; /* Remove padding */
+}
+
+.temp-circle {
+  background-color: gray;
+  color: white;
+  width: 120px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  margin: 10px 0; /* Vertical spacing for the temperature circle */
+}
+
+.left-leg, .right-leg {
+  width: 20px;
+  height: 40px;
+  background-color: #ccc; /* Silver color for the legs */
+  position: absolute;
+  bottom: -60px; /* Space below the tank */
+}
+
+.left-leg {
+  left: 20px;
+}
+
+.right-leg {
+  right: 20px;
+}
+
+
+
+
+
+
+
+
+
+.tank .temp-circle {
+  position: absolute;
+  bottom: 10px; /* Position at the bottom of the tank */
+  background-color: gray;
+  color: white;
+  width: 120px;
+  height: 100px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+
+.tank {
+  position: relative; /* Ensure the tank is the reference for absolute positioning */
+  background-color: #c0c0c0; /* Silver color for the tank */
+  width: 150px;
+  height: 250px; /* Adjust height if needed */
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px;
+  padding: 10px;
+}
+
+
+
+
+
+.tank .form-wrapper {
+  margin-bottom: 100px; /* Adjust as needed */
+  position: absolute;
+  top: 60px; /* Position it just below Tank# */
+}
+
+
+
+.qvevri-title {
+  color: maroon; /* Maroon color for the Tank# text */
+  font-size: 16px;
+  margin: 0;
+  position: absolute; /* Position the title within the tank */
+  top: -22px; /* Adjust top position */
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Center horizontally */
+  background-color: transparent; /* Ensure no background */
+  padding: 0; /* Remove padding */
+}
+
+
+
+
+.hidden-form {
+    display: none;
+    margin-top: 0px;
+    text-align: center;
+    background-color: white; /* Set background color to white */
+    padding: 13px; /* Add some padding for better visual appearance */
+    border: 1px solid #ccc; /* Optional: Add a border for clarity */
+    border-radius: 5px; /* Optional: Add rounded corners */
+    z-index: 1000; /* Ensure form is on top */
+    position: relative; /* Position relative for close button */
+}
+
+
+
+.form-wrapper {
+  position: absolute; /* Position relative to the tank */
+  top: 10px; /* Adjust as needed to position at the top */
+  left: 10px; /* Adjust for horizontal placement */
+  right: 10px; /* Adjust for horizontal placement */
+  background-color: transparent; /* Ensure no background color */
+  margin-bottom: 5px; /* Small space below the form-wrapper */
+}
+
+
+
+
+
+
+.form-control {
+    border-radius: 5px;
+    padding: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    color: maroon;
+    background-color: transparent;
+    border: 1px solid maroon;
+    margin-top: 0; /* Remove any top margin */
+}
+
+
+
+.tank {
+    position: relative;
+    z-index: 0; /* Base layer */
+}
+
+.form-container {
+    background-color: white; /* Set background color to white */
+    padding: 10px; /* Add some padding for better visual appearance */
+    border: 1px solid #ccc; /* Optional: Add a border for clarity */
+    border-radius: 5px; /* Optional: Add rounded corners */
+    position: relative; /* Position relative for close button */
+    margin-bottom: -5px;
+}
+
+.close-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: -5px; /* Reduce the gap between form fields and button */
+}
+
+
+
+
+
+
+.text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px; /* Adjust as needed */
+}
+
+.text-box {
+    border: 2px solid maroon;
+    border-radius: 5px;
+    padding: 5px 10px;
+    margin: 5px 0;
+    background-color: transparent; /* Ensure it's transparent */
+}
+
+.text-content {
+    margin: 0;
+    text-align: center;
+    color: black; /* Set the text color */
+    font-size: 16px; /* Adjust font size as needed */
+    line-height: 1.2; /* Ensure line height for clarity */
+}
+
+.hidden-form input {
+  margin: -10px;
+  padding: 0px; /* Increased padding for better spacing */
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  width: 145px; /* Adjusted width for better input control */
+}
+
+.qvevri-title {
+    margin-bottom: 0;
+}
+
+/* Make sure this styling doesn't interfere with other layout */
+.tank {
+    position: relative;
+    margin-bottom: 0px; /* Space between tanks */
+}
+
+
+
+
+
+.info-wrapper {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 5px;
+    width: 140px;
+}
+
+.info-box-volume, .info-box-variety {
+    border: 1px solid maroon;
+    border-radius: 5px;
+    background-color: transparent;
+    padding: 5px;
+    text-align: center;
+    margin-top: 5px;
+    width: 100%;
+}
+
+.info-box-volume h3, .info-box-variety h3 {
+    font-size: 16px; /* Adjust the font size */
+    color: maroon; /* Set the font color */
+    margin: 0;
+    padding: 0;
+}
+
+.tank {
+    position: relative;
+    padding: 5px;
+    border: 1px solid black;
+    margin-bottom: 20px;
+    min-height: 200px;
+}
+
+.temp-circle {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+}
+
+</style>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<div style="display: flex; justify-content: center;">
+    <h1 style="border-bottom: 2px solid black; padding-bottom: 10px; cursor: pointer;" onclick="toggleHiddenForm('cellar-form')">
+        Cellar Temperature: <%= data.temp[0] !== null ? data.temp[0] : 'N/A' %> °C
+        <span class="tooltiptext"></span>
+    </h1>
+</div>
+
+<div id="cellar-form" class="hidden-form" style="display: none;">
+    <form id="temp-form-cellar" action="/setTemperature" method="POST">
+        <input type="hidden" name="index" value="1">
+        <input type="text" name="setTemp" placeholder="Assigned t=<%= data.setTemp[0] !== null ? data.setTemp[0] : '' %>°C.">
+        <button type="submit" class="btn btn-dark">Submit</button>
+    </form>
+</div>
+
+<div style="display: flex; justify-content: center;">
+    <h1 style="border-bottom: 2px solid black; padding-bottom: 10px; cursor: pointer;" onclick="toggleHiddenForm('warehouse-form')">
+        Warehouse Temperature: <%= data.temp[1] !== null ? data.temp[1] : 'N/A' %> °C.
+        <span class="tooltiptext"></span>
+    </h1>
+</div>
+
+<div id="warehouse-form" class="hidden-form" style="display: none;">
+    <form id="temp-form-warehouse" action="/setTemperature" method="POST">
+        <input type="hidden" name="index" value="2">
+        <input type="text" name="setTemp" placeholder="Assigned t=<%= data.setTemp[1] !== null ? data.setTemp[1] : '' %>°C">
+        <button type="submit" class="btn btn-dark">Submit</button>
+    </form>
+</div>
+
+<div class="tank-container">
+    <% for (let i = 0; i < NUM_TANKS - 2; i++) { %>
+        <div class="tank">
+            <h3 class="qvevri-title">Tank #<%= i + 1 %></h3>
+            <hr>
+            <div class="info-wrapper">
+                <div class="info-box-volume">
+                    <h3>Volume: <%= data.Vol[i] !== null ? data.Vol[i] : 'N/A' %> L</h3>
+                </div>
+                <div class="info-box-variety">
+                    <h3>Variety: <%= data.Variety[i] !== null ? data.Variety[i] : 'N/A' %></h3>
+                </div>
+            </div>
+            <div class="temp-circle" onclick="toggleHiddenForm('tank-form-<%= i %>')" style="cursor: pointer;">
+                <h3><%= data.temp[i + 2] !== null ? data.temp[i + 2] : 'N/A' %> °C</h3>
+            </div>
+            <div id="tank-form-<%= i %>" class="hidden-form">
+                <form action="/setTemperature" method="POST" class="form-container">
+                    <button type="button" class="close-btn" onclick="toggleHiddenForm('tank-form-<%= i %>')">X</button>
+                    <input type="hidden" name="index" value="<%= i + 3 %>">
+                    <div class="form-group">
+                        <input type="text" class="form-control text-center" name="setTemp" placeholder="Assigned: <%= data.setTemp[i + 2] !== null ? data.setTemp[i + 2] : 'N/A' %> °C.">
+                    </div>
+                    <br>
+                    <button type="submit" class="btn btn-dark" style="display: block; margin: 0 auto;">Set Temperature</button>
+                </form>
+            </div>
+            <div class="left-leg"></div>
+            <div class="right-leg"></div>
+        </div>
+    <% } %>
+</div>
+
+
+<div style="display: flex; justify-content: center;">
+    <hr style="width: 50%; height: 4px; border: none; background-color: black;">
+</div>
+
+<div style="display: flex; justify-content: center;">
+    <a class="btn btn-primary btn-lg" href="/logout" role="button">Log Out</a>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+    function toggleHiddenForm(id) {
+        const form = document.getElementById(id);
+        if (form.style.display === 'none' || form.style.display === '') {
+            form.style.display = 'block';
+        } else {
+            form.style.display = 'none';
+        }
+    }
+</script>

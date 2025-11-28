@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROLOG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <style>
+  
+  /* Style for the modal */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+/* Modal content */
+.modal-content {
+    background-color: #f0ffff;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 5px solid black;
+    width: 250px; /* Could be more or less, depending on screen size */
+}
+
+
+
+
+/* Close button */
+.close {
+    color: black;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+  
+  .download-button {
+    background-color: #4CAF50; /* Green color */
+    border: none;
+    color: white;
+    padding: 5px 10px; /* Adjust padding to make it smaller */
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px; /* Adjust font size to make it smaller */
+    cursor: pointer;
+    border-radius: 5px; /* Add rounded corners */
+}
+
+.download-button:hover {
+    background-color: #45a049; /* Darker green color on hover */
+}
+  
+  
+    .feature-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 0.75rem;
+    }
+    /* Style for the table */
+        table {
+            border-collapse: collapse; /* Collapse border spacing */
+            width: 100%; /* Set table width to fill container */
+            border-width: 15px; /* Change border thickness */
+        }
+
+  th {
+            background-color: maroon; /* Blue background color */
+            color: #fff; /* White text color */
+            text-align: left;
+            padding: 8px;
+            border: 1px solid black;
+        }
+ 
+        td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+            color: #333; /* Default text color */
+            border: 1px solid #dddddd;
+        }
+
+        /* Change cell color */
+        /* For example, changing the color of the first cell in each row */
+        tr:nth-child(odd) td: {
+            background-color: #f0f0f0; /* Light gray */
+        }
+
+        /* For example, changing the color of the second cell in each row */
+      /*  tr:nth-child(even) td:nth-child(2) {
+            background-color: #c0c0c0; /* Dark gray */
+            color: #fff; /* White text color */
+        } */
+        
+        .download-button {
+            display: inline-block;
+            background-color: #007ad2;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .download-button:hover {
+            background-color: #45a049;
+        }
+        
+                  /* Style for the square frame */
+        .square-frame {
+             /* Adjust the width as needed */
+             display: inline-block;
+            border: 2px solid #000; /* Black border */
+            border-radius: 15px; /* Rounded corners */
+            overflow: auto; /* Enable scrolling if content exceeds frame size */
+            margin: 0 auto; /* Center horizontally */
+            background-color: #f0f8ff; /* Background color */
+        }
+
+        /* Style for the content inside the square frame */
+        .frame-content {
+            padding: 10px; /* Add padding to separate content from border */
+        }
+        
+        
+  </style>
+   
+
+  
+</head>
+
+<body>
+    
+  <%- include('partials/headerka') %>
+
+
+
+  <div class="px-4 pt-4 my-5 text-center border-bottom">
+    
+    <hr>
+    
+  
+
+    <div class="square-frame">
+    <div class="frame-content">
+        <div><h2>თქვენი ეტიკეტები</h2>
+        <a class="btn btn-primary btn-lg" href="/qr_ka" role="button"style="background-color: green;">+ დაამატეთ ახალი ეტიკეტი</a></div>
+        <hr>
+        
+   <table>
+    <thead>
+        <tr>
+            <th>პროდუქტი</th>
+            <th>მოსავლის წელი</th>
+            <th>ლოტი</th>
+            <th>შექმნის დრო</th>
+            <th>ქმედება</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% results.forEach(record => { %>
+            <tr>
+                <td>
+                    <a href="/elabel_QR/<%= record.id %>" target="_blank"><%= record.product %></a>
+                </td>
+                <td><%= record.vintage %></td>
+                <td><%= record.lot %></td>
+                <td><%= formatDate(record.timestamp) %></td>
+                <td>
+    <!-- Download Button -->
+    <a href="/qr_codes/<%= record.id %>.png" download="QR_Code_LOT_<%= record.lot %>.png" class="btn btn-primary">QR კოდი</a>
+    <!-- Edit button -->
+    <a href="/edit_qr_ka/<%= record.id %>" class="btn btn-success">ცვლილება</a>
+    <!-- Delete button -->
+    <button class="btn btn-danger" onclick="showDeleteConfirmation(<%= record.id %>)">წაშლა</button>
+    <form id="deleteForm<%= record.id %>" action="/delete" method="POST" style="display: none;">
+        <input type="hidden" name="id" value="<%= record.id %>">
+    </form>
+</td>
+                
+<div id="deleteConfirmationModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="hideDeleteConfirmation()">&times;</span>
+        <h5 style="color: maroon;">ნამდვილად გსურთ რომ წაშალოთ ეს პროდუქტი?</h5>
+        <button class="btn" onclick="confirmDelete(<%= record.id %>)">დიახ</button>
+        <button class="btn btn-primary" onclick="hideDeleteConfirmation()">არა</button>
+    </div>
+</div>
+
+                
+
+            </tr>
+        <% }); %>
+    </tbody>
+</table>     
+        
+<script>
+// Function to display the delete confirmation modal
+function showDeleteConfirmation(id) {
+    var modal = document.getElementById('deleteConfirmationModal');
+    modal.style.display = 'block';
+    // Store the id in a data attribute of the confirmation modal
+    modal.setAttribute('data-id', id);
+}
+
+// Function to hide the delete confirmation modal
+function hideDeleteConfirmation() {
+    var modal = document.getElementById('deleteConfirmationModal');
+    modal.style.display = 'none';
+    // Clear the data attribute storing the id
+    modal.removeAttribute('data-id');
+}
+
+// Function to confirm deletion
+function confirmDelete() {
+    var modal = document.getElementById('deleteConfirmationModal');
+    var id = modal.getAttribute('data-id');
+    if (id) {
+        // Hide the confirmation modal
+        hideDeleteConfirmation();
+        // Submit the corresponding form for deletion
+        document.getElementById('deleteForm' + id).submit();
+    }
+}
+
+
+</script>   
+        
+</div>
+</div>
+
+<% function formatDate(timestamp) {
+       const options = { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' };
+       return new Date(timestamp).toLocaleString(undefined, options);
+   } %>
+   
+   <br>
+   <br>
+   <br>
+   <hr>
+
+      <a class="btn btn-primary btn-lg" href="/logout_ka" role="button">პროფილიდან გასვლა</a>
+      <br><br>
+         
+    
+    
+    
+    
+   
+
+
+
+<%- include('partials/footerka') %>

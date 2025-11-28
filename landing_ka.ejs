@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>აგროლოგი</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <style>
+    .feature-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 0.75rem;
+    }
+  </style>
+  </head>
+<body>
+    
+  <%- include('partials/headerka') %>
+  
+  <div class="px-4 pt-4 my-5 text-center border-bottom">
+    <h1>ჩვენი სერვისები</h1>
+    </hr>
+
+ 
+ <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+              <div class="card h-100" style="width: 400px;">
+                <a href="/my_QR_codes_ka"><img src="/images/QR-andria.jpg" class="card-img-top" alt="My QR Codes">
+                
+                <div class="card-body" style="justify-content: center;">
+                  <h5 class="card-title">QR კოდის გენერატორი</h5></a>
+                  <p class="card-text">შექმენით თქვენი პროდუქტის  QR  კოდი. ევროკავშირის ახალი რეგულაციის მიხედვით ალკოჰოლური სასმელების მწარმოებელი ყველა კომპანია ვალდებულია ეტიკეტზე დაიტანოს
+                  პროდუქტის კვებითი ღირებულების შესახებ ინფორმაცია და ასევე შემადგენლობა. 
+                  ჩვენ გთავაზობთ ამ პრობლემის ინოვაციურ გადაწყვეტას. ჩვენი QR კოდის გენერატორის საშუალებით თქვენ მარტივად შეგიძლიათ შექმნათ თქვენი პროდუქტის ელექტრონული ეტიკეტი, ამ ეტიკეტისთვის წამებში მოამზადოთ ЯР 
+                  კოდი, რომელსაც დაიტანთ თქვენს ეტიკეტზე და აღარ დაგჭირდებათ ზედმეტი ინფორმაციის დატანა.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100" style="width: 400px;">
+                <a href="/cellar_ka"><img src="/images/temp_control.jpg" class="card-img-top" alt="Temperature Control">
+                <div class="card-body">
+                  <h5 class="card-title">ტემპერტურის კონტროლი</h5></a>
+                  <p class="card-text">აკონტროლეთ ტემპერტურა მარანში, ქვევრებში, თუ ღვინის საცავში დისტანციურად.
+                  ჩვენ გთავაზობთ ტემპერატურის დისტანციურ კონტროლს თქვენი საწარმოებისთვის.  ჩვენი პლატფორმის საშუალებით თქვენ შეძლებთ ნახოთ და შეცვალოთ ტემპერატურა სხვადასხვა საფერმენტაციო ავზებში, საწყობში, სამაცივრე ოთახებში და ა.შ. დისტანციურად. ამასთან ერთად მიიღოთ შეტყობინებები მობილურზე ტემპერატურების გადაცდომის შესახებ.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card h-100" style="width: 400px;">
+                <img src="/images/weather station.webp" class="card-img-top" alt="Weather station">
+                <div class="card-body">
+                  <h5 class="card-title">ამინდის პროგნოზი</h5>
+                  <p class="card-text">ჩვენი წარმოებული, პორტატული ამინდის სადგურის საშუალებით თქვენ შეძლებთ გქონდეთ მნიშვ
+                  ნელოვანად გაუმჯობესებული და კონკრეტულად თქვენს ადგილზე მორგებული ამინდის პროგნოზი. ეს კი საშუალებას მოგცემთ სწორად დაგეგმოთ თქვენი აგროოპერაციები
+                  და მიიღოთ უკეთესი ხარისხის პროდუქტი, შეამციროთ ხარჯები და გაზარდოთ შემოსავალი. ამასთან ერთად ჩვენი სისტემა საშუალებას მოგცემთ ამინდის შესახებ შეტყობინებები მიიღოთ თქვენს მობილურ ტელეფონზეც.</p>
+                </div>
+              </div>
+            </div>
+                                    <div class="col">
+              <div class="card h-100" style="width: 400px;">
+                <img src="./images/spraying_1.jpg" class="card-img-top" alt="My QR Codes">
+                
+                <div class="card-body" style="justify-content: center;">
+                  <h2 class="card-title">ვენახის შეწამვლის კონტროლი</h2>
+                  <p class="card-text">ჩვენი ჭკვიანი კონტროლერის გამოყენებით, შეძლებთ გააკონტროლოთ ვენახის ან ინტენსიური ბაღების შეწამვლის ოპერაციები. რეალური დროის რეჟიმში მიიღებთ ინფორმაციას გახარჯული პრეპარატების რაოდენობის შესახებ, კონკრეტულ ლოკაციებზე.  ამით შეამცირებთ პრეპარატების ხარჯებს, გარემოს დაბინძურებას, აგროოპერაციის ხარისხს და ამასთან ერთად სისტემა მოახდენს ავტომატური "ლოგების" წარმოებას ჩანაწერების სახით, რაც თავის მხრივ გაგიადვილებთ თქვენი პროდუქტის მიკვლევადობის წარმოებას და სერთიფიცირებას.
+                  </p>
+                </div>
+              </div>
+            </div>
+                        <div class="col">
+              <div class="card h-100" style="width: 400px;">
+               <img src="./images/HACCP_1.jpg" class="card-img-top" alt="My QR Codes">
+                
+                <div class="card-body" style="justify-content: center;">
+                  <h2 class="card-title">დანერგეთ HACCP სტანდარტი</h2>
+                  <p class="card-text">კვების პროდუქტების მწარმოებლებისთვის სავალდებულოა საფრთხის ანალიზის და კრიტიკული საკონტროლო წერტილების განსაზღვრა და შესაბამისი სტანდარტის დანერგვა. ჩვენი ავტომატიზირებული სისტემის საშუალებით, რომელიც წარმოების პროცესში არსებულ მონაცემებს აგროვებს კონტროლერების და სენსორების საშუალებით, თქვენ მარტივად შეძლებთ ჩანაწერების ავტომატიზაციას და საბოლოო პროდუქტის მიკვლევადობის სისტემის გამარტივებულად დანერგვას.
+                  </p>
+                </div>
+              </div>
+            </div>
+                        <div class="col">
+              <div class="card h-100" style="width: 400px;">
+                <img src="./images/feedback.jpg" class="card-img-top" alt="My QR Codes">
+                
+                <div class="card-body" style="justify-content: center;">
+                  <h2 class="card-title">მომხმარებლის უკუკავშირი</h2>
+                  <p class="card-text">წარმოებული პროდუქტის შესახებ თქვენი მომხმარებლების შეფასება უკიდურესად მნიშვნელოვანია პროდუქტის ხარისხის კონტროლსა და შეძლებისდაგვარად გაუმჯობესებაში. ჩვენს მიერ შექმნილი QR კოდების უკუკავშირის სისტემის საშუალებით, თქვენი მომხმარებლები შეძლებენ შეაფასონ თქვენი პროდუქტები მსოფლიოს ნებისმიერი წერტილიდან, დაგიტოვონ შეფასება, შენიშვნები, კომენტარები და ასევე გაუწიონ რეკომენდაცია სხვა მომხმარებლებსაც.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+    </div>
+    
+    
+    
+         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+
+
+
+<%- include('partials/footerka') %>

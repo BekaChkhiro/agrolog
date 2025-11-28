@@ -1,0 +1,720 @@
+<%- include('partials/header', { title: 'Register - Agrolog',
+    description: 'Create your Agrolog account.' }) %>
+
+<style>
+    :root {
+        --primary-color: #114634;
+        --primary-dark: #0d3528;
+        --accent-color: #67803d;
+        --secondary-color: #344665;
+        --text-dark: #1a1a2e;
+        --text-muted: #64748b;
+        --bg-light: #f8fafc;
+        --bg-subtle: #f1f5f9;
+        --border-light: #e2e8f0;
+        --transition-fast: 0.2s ease;
+        --success-color: #10b981;
+        --error-color: #ef4444;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .register-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-subtle) 100%);
+        position: relative;
+        overflow: hidden;
+        padding: 2rem 0;
+    }
+
+    .register-page::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 70%;
+        height: 150%;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        border-radius: 50%;
+        opacity: 0.05;
+    }
+
+    .register-container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-card {
+        background: white;
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        animation: fadeUp 0.6s ease;
+    }
+
+    .register-header {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        padding: 2rem 2.5rem;
+        position: relative;
+    }
+
+    .register-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .register-header h1 {
+        color: white;
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-header p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9375rem;
+        margin: 0.5rem 0 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    .register-body {
+        padding: 2.5rem;
+    }
+
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .form-section:last-of-type {
+        margin-bottom: 1.5rem;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .section-title {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .section-title h3 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin: 0;
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .form-group.full-width {
+        grid-column: span 2;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .form-label .required {
+        color: var(--error-color);
+    }
+
+    .form-control-custom {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+        border: 2px solid var(--border-light);
+        border-radius: 12px;
+        background: var(--bg-light);
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+    }
+
+    .form-control-custom:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(17, 70, 52, 0.1);
+    }
+
+    .password-feedback {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+    }
+
+    .password-feedback ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.25rem;
+        color: var(--text-muted);
+    }
+
+    .password-feedback ul li {
+        margin-bottom: 0.25rem;
+    }
+
+    .password-match {
+        color: var(--success-color);
+        font-weight: 500;
+    }
+
+    .password-no-match {
+        color: var(--error-color);
+        font-weight: 500;
+    }
+
+    .terms-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: var(--bg-subtle);
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .terms-check input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        accent-color: var(--primary-color);
+    }
+
+    .terms-check label {
+        font-size: 0.9375rem;
+        color: var(--text-dark);
+        line-height: 1.5;
+    }
+
+    .terms-check a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .terms-check a:hover {
+        text-decoration: underline;
+    }
+
+    .required-note {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+    }
+
+    .required-note span {
+        color: var(--error-color);
+    }
+
+    .btn-register {
+        width: 100%;
+        padding: 1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .btn-register:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(17, 70, 52, 0.3);
+    }
+
+    .btn-register:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-light);
+    }
+
+    .login-link p {
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        margin: 0;
+    }
+
+    .login-link a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+
+    /* Popup */
+    .popup-notification {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        color: white;
+        padding: 2rem 3rem;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        text-align: center;
+    }
+
+    .popup-notification i {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .popup-notification p {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Info sidebar */
+    .info-card {
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        animation: fadeUp 0.6s ease 0.1s both;
+        position: sticky;
+        top: 100px;
+    }
+
+    .info-card h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .info-item:first-child {
+        padding-top: 0;
+    }
+
+    .info-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.125rem;
+        flex-shrink: 0;
+        background: var(--bg-subtle);
+        color: var(--primary-color);
+    }
+
+    .info-content h5 {
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin: 0 0 0.25rem;
+    }
+
+    .info-content p {
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    @media (max-width: 992px) {
+        .info-card {
+            display: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .register-body {
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full-width {
+            grid-column: span 1;
+        }
+    }
+</style>
+
+<section class="register-page">
+    <div class="container register-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="register-card">
+                    <div class="register-header">
+                        <h1>Create Your Account</h1>
+                        <p>Join Agrolog and start managing your agricultural operations</p>
+                    </div>
+
+                    <div class="register-body">
+                        <form id="registrationForm" onsubmit="return handleSubmit(event)">
+                            <!-- Account Section -->
+                            <div class="form-section">
+                                <div class="section-title">
+                                    <div class="section-icon">
+                                        <i class="bi bi-person-lock"></i>
+                                    </div>
+                                    <h3>Account Information</h3>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Email <span class="required">*</span></label>
+                                    <input type="email" class="form-control-custom" name="email" placeholder="Enter your email" required>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Password <span class="required">*</span></label>
+                                        <input type="password" class="form-control-custom" id="password" name="password" placeholder="Create password" oninput="validatePasswordStrength()" required>
+                                        <div id="passwordStrength" class="password-feedback"></div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Confirm Password <span class="required">*</span></label>
+                                        <input type="password" class="form-control-custom" id="confirmPassword" name="confirmPassword" placeholder="Confirm password" oninput="validateConfirmPassword()" required>
+                                        <div id="confirmMessage" class="password-feedback"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Company Section -->
+                            <div class="form-section">
+                                <div class="section-title">
+                                    <div class="section-icon">
+                                        <i class="bi bi-building"></i>
+                                    </div>
+                                    <h3>Company Information</h3>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Company Name <span class="required">*</span></label>
+                                        <input type="text" class="form-control-custom" name="companyName" placeholder="Enter company name" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Registration Number</label>
+                                        <input type="text" class="form-control-custom" name="registrationNumber" placeholder="Optional">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Address</label>
+                                        <input type="text" class="form-control-custom" name="address" placeholder="Enter address">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Country <span class="required">*</span></label>
+                                        <select class="form-control-custom" name="country" id="countrySelect" required>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Section -->
+                            <div class="form-section">
+                                <div class="section-title">
+                                    <div class="section-icon">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <h3>Contact Information</h3>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Contact Person <span class="required">*</span></label>
+                                        <input type="text" class="form-control-custom" name="contactPerson" placeholder="Full name" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Contact Number <span class="required">*</span></label>
+                                        <input type="text" class="form-control-custom" name="contactNumber" placeholder="Phone number" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Contact Email</label>
+                                    <input type="email" class="form-control-custom" name="contactEmail" placeholder="Alternative email (optional)">
+                                </div>
+                            </div>
+
+                            <!-- Terms -->
+                            <div class="terms-check">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">
+                                    I agree to the <a href="/terms" target="_blank">Terms and Conditions</a>
+                                </label>
+                            </div>
+
+                            <p class="required-note"><span>*</span> Required fields</p>
+
+                            <button type="submit" class="btn-register" id="submitButton" disabled>
+                                <i class="bi bi-person-plus"></i>
+                                Create Account
+                            </button>
+                        </form>
+
+                        <div class="login-link">
+                            <p>Already have an account? <a href="/login">Sign in here</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-none d-lg-block">
+                <div class="info-card">
+                    <h3>Why Join Agrolog?</h3>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>EU Compliant</h5>
+                            <p>Generate QR codes that meet EU wine labeling regulations</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Real-time Monitoring</h5>
+                            <p>Track temperature and conditions from anywhere</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-bell"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Smart Alerts</h5>
+                            <p>Get notified about disease risks and temperature changes</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <div class="info-content">
+                            <h5>Dedicated Support</h5>
+                            <p>Our team is ready to help you succeed</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="popupNotification" class="popup-notification">
+    <i class="bi bi-check-circle"></i>
+    <p>Account created successfully!</p>
+</div>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    var countries = [
+        "Please select your country", "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda",
+        "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh",
+        "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina",
+        "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia",
+        "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia",
+        "Comoros", "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czech Republic",
+        "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador",
+        "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Fiji", "Finland",
+        "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada",
+        "Guatemala", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hungary",
+        "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+        "Ivory Coast", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo",
+        "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya",
+        "Liechtenstein", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives",
+        "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia",
+        "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+        "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger",
+        "Nigeria", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau",
+        "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland",
+        "Portugal", "Qatar", "Romania", "Russia", "Rwanda", "Saint Kitts and Nevis", "Saint Lucia",
+        "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe",
+        "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore",
+        "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea",
+        "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland",
+        "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo",
+        "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
+        "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America",
+        "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Yemen",
+        "Zambia", "Zimbabwe"
+    ];
+
+    var select = document.getElementById("countrySelect");
+    countries.forEach(function(country) {
+        var option = document.createElement("option");
+        option.text = country;
+        option.value = country;
+        select.appendChild(option);
+    });
+
+    function validatePasswordStrength() {
+        const password = document.getElementById("password").value;
+        const passwordStrength = document.getElementById("passwordStrength");
+        const pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+
+        if (pattern.test(password)) {
+            passwordStrength.innerHTML = '<span class="password-match">Strong password</span>';
+        } else {
+            passwordStrength.innerHTML = `
+                Password must contain:
+                <ul>
+                    <li>At least 1 uppercase letter</li>
+                    <li>At least 1 lowercase letter</li>
+                    <li>At least 1 symbol</li>
+                    <li>At least 1 number</li>
+                    <li>At least 8 characters</li>
+                </ul>
+            `;
+        }
+    }
+
+    function validateConfirmPassword() {
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const confirmMessage = document.getElementById("confirmMessage");
+        const submitButton = document.getElementById("submitButton");
+
+        if (password === confirmPassword && password.length > 0) {
+            confirmMessage.innerHTML = '<span class="password-match">Passwords match</span>';
+            submitButton.disabled = false;
+        } else {
+            confirmMessage.innerHTML = '<span class="password-no-match">Passwords do not match</span>';
+            submitButton.disabled = true;
+        }
+    }
+
+    function showPopup() {
+        const popup = document.getElementById('popupNotification');
+        popup.style.display = 'block';
+
+        setTimeout(() => {
+            popup.style.display = 'none';
+            window.location.href = '/login';
+        }, 3000);
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+
+        const password = document.getElementById("password").value;
+        const pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+        if (!pattern.test(password)) {
+            alert('Password is not strong enough. Please follow the requirements.');
+            return;
+        }
+
+        grecaptcha.ready(function() {
+            grecaptcha.execute('6LcYi1cqAAAAAFcups4SBZnImZefor2bhWXbnrDm', { action: 'register' }).then(function(token) {
+                const formData = {
+                    email: document.querySelector('input[name="email"]').value,
+                    password: password,
+                    confirmPassword: document.querySelector('input[name="confirmPassword"]').value,
+                    companyName: document.querySelector('input[name="companyName"]').value,
+                    registrationNumber: document.querySelector('input[name="registrationNumber"]').value,
+                    address: document.querySelector('input[name="address"]').value,
+                    country: document.querySelector('select[name="country"]').value,
+                    contactPerson: document.querySelector('input[name="contactPerson"]').value,
+                    contactNumber: document.querySelector('input[name="contactNumber"]').value,
+                    contactEmail: document.querySelector('input[name="contactEmail"]').value,
+                    recaptchaToken: token,
+                };
+
+                axios.post('/register', formData)
+                    .then(function(response) {
+                        if (response.data.success) {
+                            showPopup();
+                        } else if (response.data.error === 'User already exists. Please log in instead.') {
+                            alert('Registration failed: User already exists. Please log in instead.');
+                            window.location.href = '/login';
+                        } else {
+                            alert('Registration failed: ' + response.data.error);
+                        }
+                    })
+                    .catch(function(error) {
+                        console.error('Registration request failed:', error);
+                        alert('Something went wrong. Please try again later.');
+                    });
+            });
+        });
+    }
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,466 @@
+<%- include('partials/headerka', { title: 'წესები და პირობები - Agrolog',
+    description: 'გაეცანით Agrolog-ის სერვისების წესებსა და პირობებს.' }) %>
+
+<style>
+    :root {
+        --primary-color: #114634;
+        --primary-dark: #0d3528;
+        --accent-color: #67803d;
+        --secondary-color: #344665;
+        --text-dark: #1a1a2e;
+        --text-muted: #64748b;
+        --bg-light: #f8fafc;
+        --bg-subtle: #f1f5f9;
+        --border-light: #e2e8f0;
+        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        --transition-fast: 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hero Section */
+    .terms-hero {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--secondary-color) 100%);
+        padding: 5rem 0 6rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .terms-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 0.5;
+    }
+
+    .terms-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        right: 0;
+        height: 60px;
+        background: white;
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+
+    .terms-hero .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: white;
+        margin-bottom: 1.5rem;
+        animation: fadeDown 0.6s ease;
+    }
+
+    .terms-hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: white;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+        animation: fadeUp 0.6s ease;
+    }
+
+    .terms-hero p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 500px;
+        margin: 0 auto;
+        animation: fadeUp 0.6s ease 0.1s both;
+    }
+
+    /* Terms Content */
+    .terms-content {
+        animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .terms-card {
+        background: white;
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-light);
+    }
+
+    .last-updated {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--bg-subtle);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+    }
+
+    .last-updated i {
+        color: var(--accent-color);
+    }
+
+    .intro-text {
+        font-size: 1.125rem;
+        color: var(--text-dark);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    /* Terms Sections */
+    .terms-section {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2.5rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .terms-section:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .section-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    .section-header h3 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin: 0;
+    }
+
+    .terms-section p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+        margin-bottom: 1rem;
+    }
+
+    .terms-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+    }
+
+    .terms-section ul li {
+        position: relative;
+        padding-left: 1.75rem;
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    .terms-section ul li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent-color);
+    }
+
+    /* Contact Card */
+    .contact-card {
+        background: linear-gradient(135deg, var(--bg-subtle) 0%, rgba(103, 128, 61, 0.1) 100%);
+        border-radius: 16px;
+        padding: 2rem;
+        text-align: center;
+        margin-top: 2rem;
+        border: 1px solid rgba(103, 128, 61, 0.2);
+    }
+
+    .contact-card i {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+    }
+
+    .contact-card p {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 1rem;
+    }
+
+    .contact-card a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-fast);
+    }
+
+    .contact-card a:hover {
+        color: var(--accent-color);
+    }
+
+    /* Table of Contents */
+    .toc-card {
+        background: var(--bg-subtle);
+        border-radius: 16px;
+        padding: 1.5rem;
+        position: sticky;
+        top: 100px;
+    }
+
+    .toc-card h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--primary-color);
+    }
+
+    .toc-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .toc-list li {
+        margin-bottom: 0.5rem;
+    }
+
+    .toc-list a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .toc-list a:hover {
+        background: white;
+        color: var(--primary-color);
+    }
+
+    .toc-list .toc-number {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: white;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+
+    @media (max-width: 992px) {
+        .toc-card {
+            position: static;
+            margin-bottom: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .terms-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .terms-card {
+            padding: 1.5rem;
+        }
+
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+    }
+</style>
+
+<section class="terms-hero">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="bi bi-file-earmark-text"></i>
+            იურიდიული
+        </div>
+        <h1>წესები და პირობები</h1>
+        <p>გთხოვთ ყურადღებით გაეცნოთ წესებს სერვისების გამოყენებამდე.</p>
+    </div>
+</section>
+
+<main class="container py-5">
+    <div class="row">
+        <!-- Table of Contents -->
+        <div class="col-lg-3">
+            <div class="toc-card">
+                <h4>სარჩევი</h4>
+                <ul class="toc-list">
+                    <li><a href="#section-1"><span class="toc-number">1</span> პასუხისმგებლობა</a></li>
+                    <li><a href="#section-2"><span class="toc-number">2</span> მომხმარებლის ვალდებულება</a></li>
+                    <li><a href="#section-3"><span class="toc-number">3</span> ხელმისაწვდომობა</a></li>
+                    <li><a href="#section-4"><span class="toc-number">4</span> ანაზღაურება</a></li>
+                    <li><a href="#section-5"><span class="toc-number">5</span> თანხმობა</a></li>
+                    <li><a href="#section-6"><span class="toc-number">6</span> მოქმედი სამართალი</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Terms Content -->
+        <div class="col-lg-9">
+            <div class="terms-content">
+                <div class="terms-card">
+                    <div class="last-updated">
+                        <i class="bi bi-calendar3"></i>
+                        ბოლო განახლება: 24 ივნისი, 2025
+                    </div>
+
+                    <p class="intro-text">
+                        მოგესალმებით Agrolog-ის ვებგვერდზე (www.agrolog.ge). ჩვენი ვებგვერდის და სერვისების — მათ შორის QR კოდის გენერატორის, დისტანციური ტემპერატურის მართვის სისტემის, ამინდის საფუძველზე მევენახეობის სოკოვანი დაავადებების შეტყობინების სისტემის და სხვა მიმდინარე ან მომავალში დამატებული სერვისების — გამოყენებით, <strong>ადასტურებთ, რომ ეთანხმებით ამ წესებსა და პირობებს</strong>.
+                    </p>
+
+                    <div class="terms-section" id="section-1">
+                        <div class="section-header">
+                            <span class="section-number">1</span>
+                            <h3>პასუხისმგებლობის გამორიცხვა</h3>
+                        </div>
+                        <p>დადასტურებით ადასტურებთ და ეთანხმებით, რომ:</p>
+                        <ul>
+                            <li>სერვისები მოწოდებულია <strong>ინფორმაციული და დამხმარე მიზნებისთვის</strong> გადაწყვეტილების მიღებაში.</li>
+                            <li>ჩვენ არ ვიძლევით <strong>არავითარ გარანტიას სიზუსტეზე, სისრულეზე ან საიმედოობაზე</strong>.</li>
+                            <li>ჩვენ არ ვართ <strong>პასუხისმგებლები</strong> იმ ბიზნეს, აგრარულ ან იურიდიულ გადაწყვეტილებებზე, რომლებიც მიღებულია ჩვენი სერვისების საფუძველზე.</li>
+                            <li><strong>თქვენ თავად ხართ სრულად პასუხისმგებელი</strong> მონაცემების გადამოწმებასა და საბოლოო გადაწყვეტილებების მიღებაზე.</li>
+                        </ul>
+                        <p>მკაფიოდ ვაცხადებთ, რომ არ ვიღებთ პასუხისმგებლობას:</p>
+                        <ul>
+                            <li>გამოტოვებულ შეტყობინებებზე, არასწორ პროგნოზებზე ან სისტემურ ხარვეზებზე.</li>
+                            <li>ნებისმიერ დანაკარგზე, მათ შორის მოსავლის დაზიანებაზე, დუღილის პრობლემებზე ან რეგულაციების დარღვევაზე.</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section" id="section-2">
+                        <div class="section-header">
+                            <span class="section-number">2</span>
+                            <h3>მომხმარებლის პასუხისმგებლობა</h3>
+                        </div>
+                        <ul>
+                            <li>სისტემის შედეგები დამოკიდებულია თქვენ მიერ შეყვანილ მონაცემებზე და პარამეტრებზე.</li>
+                            <li>არასწორი, არასრული ან დაგვიანებული მონაცემები ზემოქმედებს შედეგების სიზუსტეზე.</li>
+                            <li>QR კოდის გენერატორი უზრუნველყოფს ელექტრონული ეტიკეტის შექმნის მხარდაჭერას, მაგრამ <strong>სრულად თქვენზეა პასუხისმგებლობა</strong> შინაარსის სიზუსტესა და სამართლებრივ შესაბამისობაზე.</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section" id="section-3">
+                        <div class="section-header">
+                            <span class="section-number">3</span>
+                            <h3>მომსახურების ხელმისაწვდომობა და შეზღუდვები</h3>
+                        </div>
+                        <ul>
+                            <li>ჩვენ ვცდილობთ მაქსიმალურ ხელმისაწვდომობას, თუმცა <strong>არ ვიძლევით გარანტიას უწყვეტ მომსახურებაზე</strong>.</li>
+                            <li>გვაქვს უფლება ნებისმიერ დროს განვახლოთ ან შევწყვიტოთ სერვისების მიწოდება.</li>
+                            <li>სერვისები მოწოდებულია <strong>"როგორც არის"</strong> პრინციპით, ყოველგვარი პირდაპირი ან არაპირდაპირი გარანტიის გარეშე.</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section" id="section-4">
+                        <div class="section-header">
+                            <span class="section-number">4</span>
+                            <h3>ანაზღაურება და დაცვის ვალდებულება</h3>
+                        </div>
+                        <p>ეთანხმებით, რომ Agrolog-ს, მის თანამშრომლებსა და პარტნიორებს დაიცავთ ნებისმიერი პრეტენზიის, ზიანის ან დანაკარგისგან, რომელიც წარმოიშობა:</p>
+                        <ul>
+                            <li>თქვენი მხრიდან სერვისების გამოყენებით ან არასწორი გამოყენებით.</li>
+                            <li>ამ წესების დარღვევით.</li>
+                            <li>მესამე პირთან წარმოშობილი ნებისმიერი დავით, რომელიც უკავშირდება სერვისების გამოყენებას.</li>
+                        </ul>
+                    </div>
+
+                    <div class="terms-section" id="section-5">
+                        <div class="section-header">
+                            <span class="section-number">5</span>
+                            <h3>წესების მიღება</h3>
+                        </div>
+                        <p>რეგისტრაციისას, სერვისების გამოყენებით ან ვებგვერდზე შესვლით, <strong>ადასტურებთ, რომ სრულად ეთანხმებით ამ წესებსა და პირობებს</strong>. თუ არ ეთანხმებით წესების რომელიმე ნაწილს, <strong>არ დარეგისტრირდეთ, არ ისარგებლოთ და არ გამოიყენოთ სერვისები</strong>.</p>
+                    </div>
+
+                    <div class="terms-section" id="section-6">
+                        <div class="section-header">
+                            <span class="section-number">6</span>
+                            <h3>მოქმედი სამართალი</h3>
+                        </div>
+                        <p>წესები რეგულირდება <strong>საქართველოს</strong> კანონმდებლობით. ნებისმიერი დავა გადაწყდება მხოლოდ <strong>საქართველოს</strong> იურისდიქციაში მოქმედი სასამართლოს მიერ.</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <i class="bi bi-question-circle"></i>
+                        <p>თუ გაქვთ შეკითხვები ამ წესების შესახებ, დაგვიკავშირდით:</p>
+                        <a href="mailto:info@agrolog.ge">
+                            <i class="bi bi-envelope"></i>
+                            info@agrolog.ge
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footerka') %>

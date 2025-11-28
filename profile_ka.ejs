@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>მომხმარებლის პროფილი</title>
+    
+    <style>
+        /* Adjustments to prevent sidebar from overlapping footer */
+        .main-content {
+            margin-left: 200px; /* Width of the sidebar */
+            padding: 20px;
+            padding-bottom: 100px; /* Adjust this value based on the height of your footer */
+            box-sizing: border-box;
+        }
+
+        .footer {
+            position: relative; /* Change position to relative */
+            width: 100%;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 10px 0;
+            clear: both; /* Clear floats */
+            border-top: 2px solid black; /* Add border to the top of the footer */
+        }
+
+        /* Style for the left-hand side menu */
+        .sidebar {
+            height: 80%;
+            width: 200px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #f0f8ff;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+            color: #000;
+            border: 1px solid #a9a9a9; /* Set border width and color */
+            background-color: #dcdcdc;
+            transition: 0.3s;
+        }
+
+        /* Change color on hover */
+        .sidebar a:hover {
+            background-color: #778899;
+        }
+
+        /* Main content container */
+        .main-content {
+            margin-left: 200px;
+            padding: 20px;
+        }
+
+        /* Style for the right-side container */
+        .actions {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        /* Style for the input fields */
+        .actions input[type="text"],
+        .actions input[type="email"],
+        .actions input[type="password"],
+        .actions select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* Style for the buttons */
+        .actions button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 14px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Change button color on hover */
+        .actions button:hover {
+            background-color: #45a049;
+        }
+
+        /* Center the form */
+        .form-container {
+            max-width: 300px;
+            margin: auto;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            animation-name: modalopen;
+            animation-duration: 0.4s;
+        }
+
+        @keyframes modalopen {
+            from {opacity: 0}
+            to {opacity: 1}
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+                .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            animation-name: modalopen;
+            animation-duration: 0.4s;
+        }
+
+.success-popup {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    background-color: #4CAF50;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    font-size: 16px;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+}
+.success-popup.show {
+    opacity: 1;
+}
+
+    </style>
+</head>
+<body>
+    <div id="alert-container"></div>
+    
+<%- include('partials/headerka') %>
+
+<br>
+<br>
+<br>
+    <div class="sidebar">
+        <br>
+        <br>
+        <br>
+        <!-- Left-hand side menu -->
+        <h2>მენიუ</h2>
+        <div class="menu-item">
+            <a href="#" onclick="loadProfile()">პროფილი</a>
+        </div>
+        <div class="menu-item">
+            <a href="#" onclick="loadChangePasswordForm()">პაროლის შეცვლა</a>
+        </div>
+        <div class="menu-item">
+            <a href="#" onclick="loadBillingForm()">ბილინგი</a>
+        </div>
+        <br>
+        <br>
+        <hr>
+             <a class="btn btn-primary btn-lg" href="/logout" role="button">გამოსვლა</a>
+    </div>
+
+
+
+
+
+    <div class="main-content">
+        <!-- Right-hand side container for actions -->
+        <div class="actions" id="actionsContent">
+            <!-- Content will be loaded dynamically here -->
+        </div>
+    </div>
+  
+
+    <!-- Modal dialog for success message -->
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p>პროფილი წარმატებით შეიცვალა!</p>
+        </div>
+    </div>
+    
+        <!-- Modal dialog for password change confirmation -->
+    <div id="passwordChangeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <p>პაროლი წარმატებით შეიცვალა!</p>
+        </div>
+    </div>
+
+
+    <!-- JavaScript for loading forms -->
+<script>
+    // Function to show the alert message and hide it after 3 seconds
+    function showAlert(message) {
+        const alertContainer = document.getElementById('alert-container');
+        const alertMessage = document.createElement('div');
+        alertMessage.classList.add('alert', 'alert-success');
+        alertMessage.textContent = message;
+        alertContainer.appendChild(alertMessage);
+        setTimeout(() => {
+            alertMessage.remove();
+        }, 3000);
+    }
+
+    // Function to load the change password form
+    function loadChangePasswordForm() {
+        document.getElementById("actionsContent").innerHTML = `
+            <h2>პაროლის შეცვლა</h2>
+            <form id="changePasswordForm" action="/change_password" method="POST">
+                <input type="password" id="oldPassword" name="oldPassword" placeholder="ძველი პაროლი"><br>
+                <input type="password" id="newPassword" name="newPassword" placeholder="ახალი პაროლი" oninput="validatePasswordStrength()"><br>
+                <div id="passwordStrength"></div>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="დაადასტურეთ პაროლი" oninput="validateConfirmPassword()"><br>
+                <div id="confirmMessage"></div>
+                <button type="submit" id="submitButton" disabled>პაროლის შეცვლა</button>
+            </form>
+        `;
+    }
+
+    // Function to validate password strength
+    function validatePasswordStrength() {
+        const newPassword = document.getElementById("newPassword").value;
+        const passwordStrength = document.getElementById("passwordStrength");
+        const pattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+
+        if (pattern.test(newPassword)) {
+            passwordStrength.innerHTML = '<span style="color: green;">ძლიერი პაროლი (OK)</span>';
+        } else {
+            passwordStrength.innerHTML = `
+                პაროლი უნდა შეიცავდეს:
+                <ul>
+                    <li>სულ მცირე 1 დიდ ასოს</li>
+                    <li>სულ მცირე 1 პატარა ასოს</li>
+                    <li>სულ მცირე 1 სიმბოლოს</li>
+                    <li>სულ მცირე 1 ციფრს</li>
+                    <li>უნდა შედგებოდეს მინიმუმ 8 სიმბოლოსგან</li>
+                </ul>
+            `;
+        }
+    }
+
+    // Function to validate confirm password
+    function validateConfirmPassword() {
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+        const confirmMessage = document.getElementById("confirmMessage");
+        const submitButton = document.getElementById("submitButton");
+
+        if (newPassword === confirmPassword) {
+            confirmMessage.innerHTML = '<span style="color: green;">პაროლები ემთხვევა ერთმანეთს (OK)</span>';
+            submitButton.disabled = false;
+        } else {
+            confirmMessage.innerHTML = '<span style="color: red;">პაროლები არ ემთხვევა ერთმანეთს</span>';
+            submitButton.disabled = true;
+        }
+    }
+
+    // Function to load billing content
+async function loadBillingForm() {
+    try {
+        const response = await fetch('/billing_data');
+        if (!response.ok) {
+            throw new Error('Failed to fetch billing data');
+        }
+
+        const { services } = await response.json();
+
+        document.getElementById("actionsContent").innerHTML = `
+            <h2 style="text-align: center;">თქვენი ბილინგი</h2>
+            <table id="billingTable" style="border-collapse: collapse; width: 100%;">
+                <tr>
+                    <th style="background-color: #f2f2f2; padding: 10px;">Service</th>
+                    <th style="background-color: #f2f2f2; padding: 10px;">Your Price</th>
+                    <th style="background-color: #f2f2f2; padding: 10px;">Start Date</th>
+                    <th style="background-color: #f2f2f2; padding: 10px;">End Date</th>
+                    <th style="background-color: #f2f2f2; padding: 10px;">Status</th>
+                    <th style="background-color: #f2f2f2; padding: 10px;">Invoice</th>
+                </tr>
+                ${services.map(service => `
+                    <tr>
+                        <td style="border: 1px solid #ddd; padding: 10px;">${service.serviceName}</td>
+                        <td style="border: 1px solid #ddd; padding: 10px;">
+                            ${service.currency || 'GEL'} ${service.userPrice}
+                            ${service.defaultPrice > service.userPrice ?
+                                `<span style="text-decoration: line-through; color: pink;">${service.currency || 'GEL'} ${service.defaultPrice}</span>` : ''}
+                        </td>
+
+                        <td style="border: 1px solid #ddd; padding: 10px;">
+                            ${new Date(service.startDate).toLocaleDateString('en-GB')}
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 10px;">
+                            ${service.endDate ? new Date(service.endDate).toLocaleDateString('en-GB') : '-'}
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 10px;">
+                            ${service.invoiceStatus === 'paid' ? '✅ Paid' : '❌ Unpaid'}
+                        </td>
+                        <td style="border: 1px solid #ddd; padding: 10px;">
+                            ${service.invoiceId != null && service.invoiceId !== '' ? 
+                        `<button onclick="viewInvoice('${String(service.invoiceId)}')">View Invoice</button>` : '-'}
+                        </td>
+                    </tr>
+                `).join('')}
+            </table>
+        `;
+    } catch (error) {
+        console.error('Error loading billing info:', error);
+        alert('An error occurred while loading the billing info. Please try again.');
+    }
+}
+// Function to view invoice
+function viewInvoice(invoiceId) {
+    if (!invoiceId) {
+        alert('Invoice ID is missing or invalid.');
+        return;
+    }
+    console.log("Redirecting to invoice:", invoiceId);
+    const invoiceUrl = `/invoice?invoiceId=${encodeURIComponent(invoiceId)}`;
+    window.location.href = invoiceUrl;
+}
+
+    // Function to load profile content
+    async function loadProfile() {
+        try {
+            const response = await fetch('/get_profile_data');
+            if (!response.ok) {
+                throw new Error('Failed to fetch profile data');
+            }
+            const profileData = await response.json();
+            document.getElementById("actionsContent").innerHTML = `
+                <h2>თქვენი პროფილი</h2>
+                <form id="profileForm">
+                    <label for="companyName">კომპანიის სახელი:</label><br>
+                    <input type="text" id="companyName" name="companyName" value="${profileData.companyName || ''}"><br>
+                    <label for="registrationNumber">რეგისტრაციის ნომერი:</label><br>
+                    <input type="text" id="registrationNumber" name="registrationNumber" value="${profileData.registrationNumber || ''}"><br>
+                    <label for="businessAddress">რეგისტრაციის მისამართი:</label><br>
+                    <input type="text" id="businessAddress" name="businessAddress" value="${profileData.businessAddress || ''}"><br>
+                    <label for="contactPerson">საკონტაქტო პირი:</label><br>
+                    <input type="text" id="contactPerson" name="contactPerson" value="${profileData.contactPerson || ''}"><br>
+                    <label for="contactNumber">საკონტაქტო ნომერი:</label><br>
+                    <input type="text" id="contactNumber" name="contactNumber" value="${profileData.contactNumber || ''}"><br>
+                    <label for="contactEmail">საკონტაქტო იმეილი:</label><br>
+                    <input type="email" id="contactEmail" name="contactEmail" value="${profileData.contactEmail || ''}"><br>
+                    <button type="submit" id="saveButton">დამახსოვრება</button>
+                </form>
+            `;
+            document.getElementById("profileForm").addEventListener("submit", saveProfile);
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            alert('An error occurred while loading the profile data. Please try again.');
+        }
+    }
+
+    // Function to save profile
+async function saveProfile(event) {
+    event.preventDefault();
+    const saveButton = document.getElementById('saveButton');
+    saveButton.disabled = true;
+
+    const form = document.getElementById('profileForm');
+    const profileData = {
+        companyName: form.companyName.value,
+        registrationNumber: form.registrationNumber.value,
+        businessAddress: form.businessAddress.value,
+        contactPerson: form.contactPerson.value,
+        contactNumber: form.contactNumber.value,
+        contactEmail: form.contactEmail.value
+    };
+
+    try {
+        const response = await fetch('/update_profile_data', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(profileData)
+        });
+
+        if (!response.ok) throw new Error('Failed to save profile data');
+        showProfileSuccessPopup();
+    } catch (error) {
+        console.error('Error saving profile:', error);
+        alert('Error saving your profile. Try again.');
+    } finally {
+        saveButton.disabled = false;
+    }
+}
+
+function showProfileSuccessPopup() {
+    const popup = document.getElementById("profileSuccessPopup");
+    popup.classList.add("show");
+
+    setTimeout(() => {
+        popup.classList.remove("show");
+    }, 3000); // 2 seconds
+}
+
+    // Call loadProfile when the page loads
+    window.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+
+
+
+<%- include('partials/footer') %>
+<div id="profileSuccessPopup" class="success-popup">Profile updated successfully!</div>
+</body>
+</html>

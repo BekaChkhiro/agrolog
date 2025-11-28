@@ -1,0 +1,761 @@
+<%- include('partials/header', { title: 'FAQ - Agrolog',
+    description: 'Frequently Asked Questions about Agrolog services and solutions.' }) %>
+
+<style>
+    :root {
+        --primary-color: #114634;
+        --primary-dark: #0d3528;
+        --accent-color: #67803d;
+        --secondary-color: #344665;
+        --text-dark: #1a1a2e;
+        --text-muted: #64748b;
+        --bg-light: #f8fafc;
+        --bg-subtle: #f1f5f9;
+        --border-light: #e2e8f0;
+        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        --transition-fast: 0.2s ease;
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Hero Section */
+    .faq-hero {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--secondary-color) 100%);
+        padding: 5rem 0 4rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .faq-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        opacity: 1;
+    }
+
+    .faq-hero::after {
+        content: '';
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100%;
+        height: 100px;
+        background: var(--bg-light);
+        border-radius: 50% 50% 0 0;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        color: white;
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        animation: fadeDown 0.6s ease-out;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .hero-badge i {
+        font-size: 1rem;
+    }
+
+    .faq-hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 1rem;
+        letter-spacing: -0.03em;
+        animation: fadeUp 0.8s ease-out;
+        position: relative;
+        z-index: 1;
+    }
+
+    .faq-hero h1 span {
+        background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.8) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .faq-hero p {
+        font-size: 1.25rem;
+        color: rgba(255, 255, 255, 0.85);
+        animation: fadeUp 0.8s ease-out 0.1s both;
+        position: relative;
+        z-index: 1;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    /* Stats Row */
+    .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin-top: 2.5rem;
+        animation: fadeUp 0.8s ease-out 0.2s both;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-stat {
+        text-align: center;
+    }
+
+    .hero-stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+        line-height: 1;
+    }
+
+    .hero-stat-label {
+        font-size: 0.8125rem;
+        color: rgba(255, 255, 255, 0.7);
+        margin-top: 0.25rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Main Content */
+    .faq-main {
+        background: var(--bg-light);
+        padding: 3rem 0 5rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Category Filter */
+    .category-filter {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.6s ease-out;
+    }
+
+    .filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 100px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        border: 2px solid var(--border-light);
+        background: white;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition-smooth);
+    }
+
+    .filter-btn:hover {
+        border-color: var(--accent-color);
+        color: var(--primary-color);
+    }
+
+    .filter-btn.active {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: white;
+    }
+
+    .filter-btn i {
+        font-size: 1rem;
+    }
+
+    /* Accordion Container */
+    .faq-container {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-light);
+        animation: fadeUp 0.6s ease-out 0.1s both;
+    }
+
+    /* Accordion Styling */
+    .faq-accordion .accordion-item {
+        background: white;
+        border: 1px solid var(--border-light);
+        border-radius: 14px;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        transition: var(--transition-smooth);
+    }
+
+    .faq-accordion .accordion-item:hover {
+        border-color: rgba(17, 70, 52, 0.2);
+        box-shadow: 0 4px 12px rgba(17, 70, 52, 0.06);
+    }
+
+    .faq-accordion .accordion-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .faq-accordion .accordion-button {
+        background: white;
+        font-weight: 600;
+        font-size: 1rem;
+        color: var(--text-dark);
+        padding: 1.25rem 1.5rem;
+        border: none;
+        box-shadow: none;
+        gap: 0.75rem;
+        transition: var(--transition-smooth);
+    }
+
+    .faq-accordion .accordion-button:not(.collapsed) {
+        background: linear-gradient(135deg, rgba(17, 70, 52, 0.06) 0%, rgba(103, 128, 61, 0.04) 100%);
+        color: var(--primary-color);
+    }
+
+    .faq-accordion .accordion-button::after {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23114634'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        width: 1.125rem;
+        height: 1.125rem;
+        transition: var(--transition-smooth);
+    }
+
+    .faq-accordion .accordion-button:focus {
+        box-shadow: none;
+        border-color: transparent;
+    }
+
+    .faq-accordion .accordion-body {
+        padding: 0 1.5rem 1.5rem;
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        line-height: 1.8;
+    }
+
+    .faq-accordion .accordion-body p {
+        margin-bottom: 1rem;
+    }
+
+    .faq-accordion .accordion-body p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Feature List in FAQ */
+    .faq-list {
+        list-style: none;
+        padding: 0;
+        margin: 1.25rem 0;
+        background: var(--bg-subtle);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+    }
+
+    .faq-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid var(--border-light);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--text-dark);
+        font-size: 0.9375rem;
+        transition: var(--transition-fast);
+    }
+
+    .faq-list li:hover {
+        padding-left: 0.5rem;
+    }
+
+    .faq-list li:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .faq-list li:first-child {
+        padding-top: 0;
+    }
+
+    .faq-list li i {
+        color: var(--accent-color);
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+
+    /* Category Labels */
+    .faq-category {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 0.375rem 0.75rem;
+        border-radius: 100px;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+    }
+
+    .faq-category i {
+        font-size: 0.75rem;
+    }
+
+    .faq-category.general {
+        background: linear-gradient(135deg, rgba(17, 70, 52, 0.1) 0%, rgba(17, 70, 52, 0.05) 100%);
+        color: var(--primary-color);
+    }
+
+    .faq-category.qr {
+        background: linear-gradient(135deg, rgba(103, 128, 61, 0.15) 0%, rgba(103, 128, 61, 0.05) 100%);
+        color: var(--accent-color);
+    }
+
+    .faq-category.pricing {
+        background: linear-gradient(135deg, rgba(52, 70, 101, 0.1) 0%, rgba(52, 70, 101, 0.05) 100%);
+        color: var(--secondary-color);
+    }
+
+    /* CTA Section */
+    .faq-cta {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+        border-radius: 20px;
+        padding: 3rem 2rem;
+        text-align: center;
+        margin-top: 3rem;
+        position: relative;
+        overflow: hidden;
+        animation: fadeUp 0.6s ease-out 0.2s both;
+    }
+
+    .faq-cta::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .faq-cta-icon {
+        width: 60px;
+        height: 60px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        position: relative;
+    }
+
+    .faq-cta-icon i {
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .faq-cta h3 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        position: relative;
+    }
+
+    .faq-cta p {
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .faq-cta .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        color: var(--primary-color);
+        padding: 0.875rem 2rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        position: relative;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .faq-cta .btn-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .faq-cta .btn-cta i {
+        transition: transform var(--transition-fast);
+    }
+
+    .faq-cta .btn-cta:hover i {
+        transform: translateX(4px);
+    }
+
+    /* Search Box */
+    .faq-search {
+        max-width: 500px;
+        margin: 0 auto 2rem;
+        animation: fadeUp 0.6s ease-out;
+    }
+
+    .faq-search .input-group {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-light);
+    }
+
+    .faq-search input {
+        border: none;
+        padding: 1rem 1.25rem;
+        font-size: 0.9375rem;
+        background: transparent;
+    }
+
+    .faq-search input:focus {
+        box-shadow: none;
+        outline: none;
+    }
+
+    .faq-search .btn {
+        background: var(--primary-color);
+        border: none;
+        padding: 1rem 1.5rem;
+        color: white;
+    }
+
+    .faq-search .btn:hover {
+        background: var(--primary-dark);
+    }
+
+    @media (max-width: 992px) {
+        .faq-hero {
+            padding: 4rem 0 3rem;
+        }
+
+        .faq-hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .hero-stats {
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .faq-hero {
+            padding: 3rem 0 2.5rem;
+        }
+
+        .faq-hero h1 {
+            font-size: 1.875rem;
+        }
+
+        .faq-hero p {
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .hero-stat-value {
+            font-size: 1.5rem;
+        }
+
+        .faq-container {
+            padding: 1.25rem;
+            border-radius: 16px;
+        }
+
+        .faq-accordion .accordion-button {
+            padding: 1rem 1.25rem;
+            font-size: 0.9375rem;
+            flex-wrap: wrap;
+        }
+
+        .faq-accordion .accordion-body {
+            padding: 0 1.25rem 1.25rem;
+        }
+
+        .faq-category {
+            margin-bottom: 0.5rem;
+        }
+
+        .category-filter {
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+        }
+
+        .faq-cta {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+
+<div class="faq-hero">
+    <div class="container position-relative">
+        <span class="hero-badge">
+            <i class="bi bi-question-circle-fill"></i>
+            Help Center
+        </span>
+        <h1><span>Frequently Asked Questions</span></h1>
+        <p>Find answers to common questions about our services and platform</p>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">7</div>
+                <div class="hero-stat-label">Questions</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">3</div>
+                <div class="hero-stat-label">Categories</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">24/7</div>
+                <div class="hero-stat-label">Support</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="faq-main">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <!-- Category Filter -->
+                <div class="category-filter">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="bi bi-grid-3x3-gap-fill"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="general">
+                        <i class="bi bi-info-circle"></i> General
+                    </button>
+                    <button class="filter-btn" data-filter="qr">
+                        <i class="bi bi-qr-code"></i> QR Codes
+                    </button>
+                    <button class="filter-btn" data-filter="pricing">
+                        <i class="bi bi-tag"></i> Pricing
+                    </button>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="faq-container">
+                    <div class="accordion faq-accordion" id="faqAccordion">
+
+                        <!-- FAQ Item 1 -->
+                        <div class="accordion-item" data-category="general">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    <span class="faq-category general"><i class="bi bi-info-circle"></i> General</span>
+                                    What is AGROLOG?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Agrolog provides smart infrastructure for your agrobusiness, connecting your farming operations to cloud services. With Agrolog, you can monitor:</p>
+                                    <ul class="faq-list">
+                                        <li><i class="bi bi-check-circle-fill"></i> Movements of agro-machinery</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Real-time spraying cycles</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Site-specific weather forecasts</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Automated logs for farming processes and treatments</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Planning and task management for employees</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> Traceability for HACCP compliance</li>
+                                        <li><i class="bi bi-check-circle-fill"></i> QR Codes for product traceability</li>
+                                    </ul>
+                                    <p>Agrolog is an online platform designed to help businesses in the agro-industry by implementing various technological tools.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 2 -->
+                        <div class="accordion-item" data-category="qr">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    <span class="faq-category qr"><i class="bi bi-qr-code"></i> QR Codes</span>
+                                    What is QR CODE GENERATOR?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Our QR Code Generator is designed for winemakers to comply with new EU regulations for e-labeling. By scanning the QR code, customers can see all required information (nutritional values, ingredients) translated into 24 official EU languages.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 3 -->
+                        <div class="accordion-item" data-category="qr">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <span class="faq-category qr"><i class="bi bi-qr-code"></i> QR Codes</span>
+                                    What is an e-Label?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>An e-Label is an electronic label that allows you to provide mandatory nutritional and ingredient information digitally via a QR code, saving space on your physical wine label.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 4 -->
+                        <div class="accordion-item" data-category="general">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    <span class="faq-category general"><i class="bi bi-info-circle"></i> General</span>
+                                    Why should I use AGROLOG? (Automatic Calculations)
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>EU regulations require nutritional values (kCalories and kJoules). Instead of expensive lab analyses, our system uses an inbuilt algorithm to automatically calculate these values from your basic lab parameters, saving you extra costs.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 5 -->
+                        <div class="accordion-item" data-category="general">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    <span class="faq-category general"><i class="bi bi-info-circle"></i> General</span>
+                                    Why should I use AGROLOG? (EU Compliance)
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>EU regulations state that e-Label content must be separated from marketing and sales content. Placing nutritional info on your e-commerce site would be non-compliant. Agrolog provides a dedicated, compliant e-Label page free of marketing material.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 6 -->
+                        <div class="accordion-item" data-category="qr">
+                            <h2 class="accordion-header" id="headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                    <span class="faq-category qr"><i class="bi bi-qr-code"></i> QR Codes</span>
+                                    In what language will my e-Label be displayed?
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Our system supports all 24 official EU languages. The e-Label automatically translates mandatory information into the user's preferred language.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FAQ Item 7 -->
+                        <div class="accordion-item" data-category="pricing">
+                            <h2 class="accordion-header" id="headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                                    <span class="faq-category pricing"><i class="bi bi-tag"></i> Pricing</span>
+                                    What are the pricing plans?
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="headingSeven"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>We offer a promotional plan of <strong>15 active QR Codes for 100 GEL/year</strong>. The next tier offers <strong>50 active QR Codes for 200 GEL/year</strong>. You can edit or delete QR codes at any time within your plan limits.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="faq-cta">
+                    <div class="faq-cta-icon">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <h3>Still have questions?</h3>
+                    <p>Our support team is here to help you with any questions</p>
+                    <a href="/contact" class="btn-cta">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Category filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Update active state
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.dataset.filter;
+            const items = document.querySelectorAll('.accordion-item');
+
+            items.forEach(item => {
+                if (filter === 'all' || item.dataset.category === filter) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

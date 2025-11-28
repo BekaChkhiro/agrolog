@@ -1,0 +1,1054 @@
+<%- include('partials/header', { title: 'Agrolog - Smart Agriculture Solutions',
+    description: 'IoT solutions for modern agriculture. Temperature control, QR codes, weather monitoring, and more.' }) %>
+
+<style>
+    :root {
+        --primary-color: #114634;
+        --primary-dark: #0d3528;
+        --accent-color: #67803d;
+        --accent-light: #7a9448;
+        --secondary-color: #344665;
+        --text-dark: #1a1a2e;
+        --text-muted: #64748b;
+        --text-light: #94a3b8;
+        --bg-light: #f8fafc;
+        --bg-subtle: #f1f5f9;
+        --border-light: #e2e8f0;
+        --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        --card-hover-shadow: 0 12px 32px rgba(17, 70, 52, 0.12);
+        --transition-fast: 0.2s ease;
+        --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Hero Section - Premium Design */
+    .hero {
+        background: linear-gradient(165deg, var(--bg-light) 0%, white 50%, var(--bg-subtle) 100%);
+        padding: 7rem 0 6rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(103, 128, 61, 0.06) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .hero::after {
+        content: '';
+        position: absolute;
+        bottom: -30%;
+        left: -10%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(17, 70, 52, 0.05) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(17, 70, 52, 0.08);
+        color: var(--primary-color);
+        padding: 0.5rem 1rem;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        animation: fadeDown 0.6s ease-out;
+    }
+
+    .hero-badge i {
+        font-size: 0.875rem;
+    }
+
+    @keyframes fadeDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+        font-size: 3.25rem;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        color: var(--text-dark);
+        animation: fadeUp 0.7s ease-out 0.1s both;
+    }
+
+    .hero h1 span {
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero p {
+        font-size: 1.1875rem;
+        color: var(--text-muted);
+        margin-bottom: 2.25rem;
+        line-height: 1.7;
+        animation: fadeUp 0.7s ease-out 0.2s both;
+    }
+
+    .hero-cta {
+        display: inline-flex;
+        gap: 1rem;
+        animation: fadeUp 0.7s ease-out 0.3s both;
+    }
+
+    .btn-hero {
+        padding: 0.9375rem 1.875rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        border: none;
+        transition: var(--transition-smooth);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-hero-primary {
+        background: var(--primary-color);
+        color: white;
+        box-shadow: 0 4px 14px rgba(17, 70, 52, 0.25);
+    }
+
+    .btn-hero-primary:hover {
+        background: var(--primary-dark);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(17, 70, 52, 0.35);
+    }
+
+    .btn-hero-secondary {
+        background: white;
+        color: var(--text-dark);
+        border: 1.5px solid var(--border-light);
+    }
+
+    .btn-hero-secondary:hover {
+        background: var(--bg-subtle);
+        color: var(--primary-color);
+        border-color: var(--primary-color);
+    }
+
+    /* Trusted By */
+    .trusted-section {
+        padding: 3rem 0;
+        background: white;
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    .trusted-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+    }
+
+    .trusted-label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--text-light);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .trusted-stats {
+        display: flex;
+        gap: 2.5rem;
+    }
+
+    .trusted-stat {
+        text-align: center;
+    }
+
+    .trusted-stat h4 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin: 0;
+    }
+
+    .trusted-stat p {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Section Styling */
+    .section {
+        padding: 5.5rem 0;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 0.75rem;
+    }
+
+    .section-header h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--text-dark);
+        margin-bottom: 0.875rem;
+        letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+        color: var(--text-muted);
+        font-size: 1.0625rem;
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.6;
+    }
+
+    /* Product Cards - Enhanced */
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem;
+    }
+
+    @media (max-width: 1024px) {
+        .product-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .product-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        border: 1px solid var(--border-light);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .product-image-wrapper {
+        position: relative;
+        height: 180px;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--bg-subtle) 0%, var(--bg-light) 100%);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-image {
+        transform: scale(1.05);
+    }
+
+    .product-status {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        padding: 0.375rem 0.875rem;
+        border-radius: 100px;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .product-status.available {
+        background: var(--accent-color);
+        color: white;
+    }
+
+    .product-status.coming {
+        background: var(--secondary-color);
+        color: white;
+    }
+
+    .product-status.popular {
+        background: var(--primary-color);
+        color: white;
+    }
+
+    .product-body {
+        padding: 1.5rem;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 1.125rem;
+    }
+
+    .product-card:nth-child(1) .product-icon { background: rgba(17, 70, 52, 0.1); color: var(--primary-color); }
+    .product-card:nth-child(2) .product-icon { background: rgba(103, 128, 61, 0.1); color: var(--accent-color); }
+    .product-card:nth-child(3) .product-icon { background: rgba(52, 70, 101, 0.1); color: var(--secondary-color); }
+    .product-card:nth-child(4) .product-icon { background: rgba(17, 70, 52, 0.1); color: var(--primary-color); }
+    .product-card:nth-child(5) .product-icon { background: rgba(103, 128, 61, 0.1); color: var(--accent-color); }
+    .product-card:nth-child(6) .product-icon { background: rgba(52, 70, 101, 0.1); color: var(--secondary-color); }
+
+    .product-title {
+        color: var(--text-dark);
+        font-size: 1.1875rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-description {
+        color: var(--text-muted);
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+        flex-grow: 1;
+    }
+
+    .product-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        font-size: 0.875rem;
+        text-decoration: none;
+        transition: var(--transition-fast);
+    }
+
+    .product-link:hover {
+        color: var(--accent-color);
+        gap: 0.625rem;
+    }
+
+    /* Features Section */
+    .features-section {
+        background: var(--bg-subtle);
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 1024px) {
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 640px) {
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .feature-card {
+        background: white;
+        padding: 2rem 1.5rem;
+        border-radius: 14px;
+        text-align: center;
+        transition: var(--transition-smooth);
+        border: 1px solid transparent;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-hover-shadow);
+        border-color: rgba(17, 70, 52, 0.1);
+    }
+
+    .feature-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+        transition: var(--transition-fast);
+    }
+
+    .feature-card:nth-child(1) .feature-number { background: var(--primary-color); color: white; }
+    .feature-card:nth-child(2) .feature-number { background: var(--accent-color); color: white; }
+    .feature-card:nth-child(3) .feature-number { background: var(--secondary-color); color: white; }
+    .feature-card:nth-child(4) .feature-number { background: var(--primary-color); color: white; }
+
+    .feature-card h3 {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    /* Benefits Section */
+    .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 992px) {
+        .benefits-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .benefits-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .benefit-card {
+        background: white;
+        padding: 1.75rem;
+        border-radius: 14px;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        border: 1px solid var(--border-light);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .benefit-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+        transition: var(--transition-fast);
+    }
+
+    .benefit-card:nth-child(1)::before { background: var(--primary-color); }
+    .benefit-card:nth-child(2)::before { background: var(--accent-color); }
+    .benefit-card:nth-child(3)::before { background: var(--secondary-color); }
+    .benefit-card:nth-child(4)::before { background: var(--accent-color); }
+    .benefit-card:nth-child(5)::before { background: var(--primary-color); }
+    .benefit-card:nth-child(6)::before { background: var(--secondary-color); }
+
+    .benefit-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .benefit-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 1.125rem;
+    }
+
+    .benefit-card:nth-child(1) .benefit-icon { background: rgba(17, 70, 52, 0.1); color: var(--primary-color); }
+    .benefit-card:nth-child(2) .benefit-icon { background: rgba(103, 128, 61, 0.1); color: var(--accent-color); }
+    .benefit-card:nth-child(3) .benefit-icon { background: rgba(52, 70, 101, 0.1); color: var(--secondary-color); }
+    .benefit-card:nth-child(4) .benefit-icon { background: rgba(103, 128, 61, 0.1); color: var(--accent-color); }
+    .benefit-card:nth-child(5) .benefit-icon { background: rgba(17, 70, 52, 0.1); color: var(--primary-color); }
+    .benefit-card:nth-child(6) .benefit-icon { background: rgba(52, 70, 101, 0.1); color: var(--secondary-color); }
+
+    .benefit-card h3 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.375rem;
+    }
+
+    .benefit-card p {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* CTA Section */
+    .cta-section {
+        background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--secondary-color) 100%);
+        padding: 5rem 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .cta-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        color: white;
+    }
+
+    .cta-content h2 {
+        font-size: 2.25rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+    }
+
+    .cta-content p {
+        font-size: 1.125rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn-cta {
+        padding: 0.9375rem 2rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.9375rem;
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-cta-primary {
+        background: white;
+        color: var(--primary-color);
+    }
+
+    .btn-cta-primary:hover {
+        background: var(--bg-light);
+        transform: translateY(-2px);
+        color: var(--primary-color);
+    }
+
+    .btn-cta-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-cta-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.5);
+        color: white;
+    }
+
+    /* Contact Section */
+    .contact-section {
+        padding: 5rem 0;
+        background: white;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .contact-card {
+        background: var(--bg-light);
+        padding: 2rem;
+        border-radius: 14px;
+        text-align: center;
+        transition: var(--transition-smooth);
+        border: 1px solid var(--border-light);
+    }
+
+    .contact-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .contact-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+        font-size: 1.25rem;
+        transition: var(--transition-fast);
+    }
+
+    .contact-card:nth-child(1) .contact-icon { background: var(--primary-color); color: white; }
+    .contact-card:nth-child(2) .contact-icon { background: var(--accent-color); color: white; }
+    .contact-card:nth-child(3) .contact-icon { background: var(--secondary-color); color: white; }
+
+    .contact-card h3 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-link {
+        display: block;
+        color: var(--text-dark);
+        font-size: 1.125rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--transition-fast);
+    }
+
+    .contact-link:hover {
+        color: var(--primary-color);
+    }
+
+    .contact-text {
+        color: var(--text-dark);
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero {
+            padding: 5rem 0 4rem;
+        }
+
+        .hero h1 {
+            font-size: 2.25rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .btn-hero {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-header h2 {
+            font-size: 1.875rem;
+        }
+
+        .trusted-content {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cta-content h2 {
+            font-size: 1.75rem;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+        }
+
+        .btn-cta {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="bi bi-stars"></i>
+                IoT Solutions for Agriculture
+            </div>
+            <h1>Transform Your Farm with <span>Smart Technology</span></h1>
+            <p>Monitor, control, and optimize your agricultural operations with real-time data and intelligent automation. From EU-compliant QR codes to precision temperature control.</p>
+            <div class="hero-cta">
+                <a href="/services" class="btn-hero btn-hero-primary">
+                    Explore Services <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="/contact" class="btn-hero btn-hero-secondary">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Trusted By -->
+<div class="trusted-section">
+    <div class="container">
+        <div class="trusted-content">
+            <span class="trusted-label">Trusted by farmers</span>
+            <div class="trusted-stats">
+                <div class="trusted-stat">
+                    <h4>500+</h4>
+                    <p>Active Users</p>
+                </div>
+                <div class="trusted-stat">
+                    <h4>24/7</h4>
+                    <p>Monitoring</p>
+                </div>
+                <div class="trusted-stat">
+                    <h4>99.9%</h4>
+                    <p>Uptime</p>
+                </div>
+                <div class="trusted-stat">
+                    <h4>24</h4>
+                    <p>Languages</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Products Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Our Solutions</span>
+            <h2>Everything You Need to Modernize</h2>
+            <p>Comprehensive IoT tools designed specifically for vineyards, cellars, and agricultural businesses</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- QR Codes -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/q.png" alt="QR Codes" class="product-image">
+                    <span class="product-status popular">Most Popular</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-qr-code"></i></div>
+                    <h3 class="product-title">QR Code Generator</h3>
+                    <p class="product-description">EU-compliant e-labels for wine producers with automatic nutritional calculations in 24 languages.</p>
+                    <a href="/my_QR_codes" class="product-link">
+                        Get Started <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/tc.png" alt="Temperature Control" class="product-image">
+                    <span class="product-status available">Available</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-thermometer-half"></i></div>
+                    <h3 class="product-title">Temperature Control</h3>
+                    <p class="product-description">Remote monitoring for cellars, tanks, and warehouses with real-time alerts.</p>
+                    <a href="/cellar" class="product-link">
+                        View Dashboard <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Weather -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/wms.png" alt="Weather Station" class="product-image">
+                    <span class="product-status available">Available</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-cloud-sun"></i></div>
+                    <h3 class="product-title">Weather Monitoring</h3>
+                    <p class="product-description">Site-specific forecasts and environmental data for precision planning.</p>
+                    <a href="/weather_monitoring" class="product-link">
+                        Check Weather <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Disease Forecast -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/mfs.png" alt="Disease Forecast" class="product-image">
+                    <span class="product-status available">Available</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-bug"></i></div>
+                    <h3 class="product-title">Disease Forecast</h3>
+                    <p class="product-description">AI-powered disease prediction with timely treatment recommendations.</p>
+                    <a href="/disease_forecast" class="product-link">
+                        View Forecast <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Treatment Control -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/tcs.png" alt="Treatment Control" class="product-image">
+                    <span class="product-status coming">Coming Soon</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-droplet"></i></div>
+                    <h3 class="product-title">Treatment Control</h3>
+                    <p class="product-description">Automated logging of chemical treatments with cost monitoring.</p>
+                    <a href="/services" class="product-link">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- HACCP -->
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="/images/haccps.png" alt="HACCP" class="product-image">
+                    <span class="product-status coming">Coming Soon</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-icon"><i class="bi bi-clipboard-check"></i></div>
+                    <h3 class="product-title">HACCP Implementation</h3>
+                    <p class="product-description">Automated compliance logging with enhanced traceability.</p>
+                    <a href="/services" class="product-link">
+                        Learn More <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section features-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">How It Works</span>
+            <h2>Get Started in 4 Simple Steps</h2>
+            <p>Transform your agriculture business with our easy-to-implement solutions</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-number">1</div>
+                <h3>Choose Solution</h3>
+                <p>Select from our range of IoT products tailored for agriculture</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">2</div>
+                <h3>Easy Setup</h3>
+                <p>Quick installation with our support team assistance</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">3</div>
+                <h3>Monitor & Control</h3>
+                <p>Access real-time data from anywhere in the world</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-number">4</div>
+                <h3>Optimize & Grow</h3>
+                <p>Use insights to reduce costs and boost productivity</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Benefits</span>
+            <h2>Why Choose Agrolog?</h2>
+            <p>Real results that drive your business forward</p>
+        </div>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-piggy-bank"></i>
+                </div>
+                <h3>Reduce Costs</h3>
+                <p>Track resources and optimize usage to save money and reduce waste.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h3>Increase Quality</h3>
+                <p>Prevent diseases early and optimize conditions for better yields.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-phone"></i>
+                </div>
+                <h3>Remote Access</h3>
+                <p>Monitor operations from anywhere via smartphone or computer.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <h3>Save Time</h3>
+                <p>Automated logging eliminates manual record-keeping tasks.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h3>EU Compliance</h3>
+                <p>Meet regulations and HACCP standards automatically.</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="bi bi-bell"></i>
+                </div>
+                <h3>Instant Alerts</h3>
+                <p>Get notifications for critical events and temperature changes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Modernize Your Farm?</h2>
+            <p>Join hundreds of farmers who have transformed their operations with Agrolog</p>
+            <div class="cta-buttons">
+                <a href="/register" class="btn-cta btn-cta-primary">
+                    Start Free Trial <i class="bi bi-arrow-right"></i>
+                </a>
+                <a href="/contact" class="btn-cta btn-cta-outline">
+                    Talk to Sales
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-label">Contact</span>
+            <h2>Get in Touch</h2>
+            <p>We're here to help you get started</p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+                <h3>Phone / WhatsApp</h3>
+                <a href="tel:+995599790007" class="contact-link">+995 599 79 00 07</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+                <h3>Email</h3>
+                <a href="mailto:info@agrolog.ge" class="contact-link">info@agrolog.ge</a>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-icon">
+                    <i class="bi bi-clock-fill"></i>
+                </div>
+                <h3>Working Hours</h3>
+                <p class="contact-text">10:00 - 20:00 (GMT+4)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

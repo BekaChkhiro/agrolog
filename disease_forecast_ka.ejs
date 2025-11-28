@@ -1,0 +1,971 @@
+<%- include('partials/headerka') %>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+#edit-device-name {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* Ensure it appears above other elements */
+}
+  
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f4f8;
+    color: #333;
+}
+
+.header {
+    background: #007acc;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.main-content {
+    padding: 2em;
+}
+
+  .weather-data-wrapper {
+    /* Optional: if you want the wrapper to have a border or background */
+    padding: 1.5em;
+    margin: 10px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .weather-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5em;
+  }
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5em;
+    text-align: center;
+    font-size: 16px; /* Adjust this value as needed */
+}
+
+
+.card h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #007acc;
+}
+
+.card p {
+    margin: 0.5em 0 0;
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+.graph-section {
+    margin-top: 2em;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    padding: 1em;
+    background: #333;
+    color: #fff;
+}
+
+
+    /* Reset body margin and padding */
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+
+/* Full-width header */
+.site-header {
+  background-color: white;
+  color: navy;
+  padding: 0px 0;
+  margin-top: 80px;  /* Start the header after the navbar */
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+    .site-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Navigation menu */
+    .nav-menu {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .nav-menu li {
+      display: inline-block;
+      margin-right: 35px;
+    }
+
+    .nav-menu a {
+      color: navy;
+      text-decoration: none;
+    }
+
+    .nav-menu .menu-item a:hover {
+      text-decoration: underline;
+    }
+
+    .title-area h1 a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Menu toggle and search toggle buttons */
+    .menu-toggle, .search-toggle {
+      background: none;
+      border: none;
+      color: white;
+    }
+
+    .menu-toggle svg, .search-toggle svg {
+      fill: white;
+    }
+    
+    .bg-body-tertiary {
+  background-color: blue;
+}
+
+.custom-hr {
+  height: 3px;
+  width: 80%;
+  background-color: navy;
+  border: none;
+  margin: auto; /* Center the HR */
+      opacity: 1;              /* Ensure full opacity */
+    filter: none;            /* Remove any inherited filters */
+
+}
+
+.custom-rounded {
+  border-radius: 35px; /* Adjust the value as needed */
+}
+
+.custom-card {
+  border: 8px solid navy; /* Border color and width */
+  border-radius: 43px;   /* Rounded corners */
+}
+
+
+.custom-link {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+
+.device-name {
+  font-size: 1em;
+  font-weight: bold;
+  color: #fff;
+  background: green; /* Background color for the banner effect */
+  padding: 1em;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1em; /* Space below the banner */
+  display: inline-block;
+}
+
+/* General card styling */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;   /* Stack elements vertically */
+    justify-content: center;
+    align-items: center;      /* Center content horizontally */
+    margin-bottom: 15px;      /* Space between cards */
+}
+
+/* Styling for parameter name (e.g., Temperature, Humidity) */
+.card .parameter-name {
+    font-size: 26px;          /* Font size for parameter names */
+    font-weight: bold;        /* Bold font for better visibility */
+    margin-bottom: 5px;       /* Space between parameter name and value */
+}
+
+/* Styling for parameter value (e.g., temperature value, humidity value) */
+.card .parameter-value {
+    font-size: 25px;          /* Font size for parameter values */
+    font-weight: bold;
+}
+
+.rain-totals-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+
+.device-name-wrapper {
+  margin-bottom: 20px; /* Add spacing between devices */
+}
+
+.rain-totals-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Allow boxes to wrap on smaller screens */
+  gap: 10px; /* Add spacing between boxes */
+  justify-content: flex-start; /* Align boxes to the left */
+}
+
+.rain-total-box {
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  box-sizing: border-box; /* Include padding and border in width/height */
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0056b3;
+  text-align: center;
+
+}
+
+
+
+/* For very small screens */
+@media (max-width: 480px) {
+  .rain-total-box {
+    flex: 1 1 100%; /* Make each box take the full width of the container */
+    max-width: 100%;
+  }
+}
+
+.critical-time-banner {
+  padding: 10px 15px;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 16px;
+  white-space: nowrap;
+  margin-bottom: 10px;
+}
+
+.headline {
+  font-size: 18px; /* Larger font size for the headline */
+  font-weight: bold; /* Make it bold */
+  margin-bottom: 5px; /* Add space below the headline */
+}
+
+.main-content {
+  padding: 2em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+
+.disease-banner {
+    display: flex;
+    flex-wrap: wrap; /* Ensures items wrap on small screens */
+    gap: 1.5em; /* Space between banners */
+    justify-content: space-around; /* Ensures equal spacing */
+    align-items: stretch; /* Ensures equal height */
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.disease-panel {
+  background: #ffffff; /* Pure white background for contrast */
+  border-radius: 8px; /* Smooth rounded corners */
+  border: 1px solid rgba(0, 0, 0, 0.2); /* Slightly darker border for visibility */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1); /* More pronounced shadow */
+  padding: 1.5em; /* Consistent padding */
+  flex: 1 1 30%;
+  min-width: 250px; /* Ensures a good minimum size */
+  max-width: 32%; /* Adjusts width for responsiveness */
+  margin: 0px; /* Adds spacing between panels */
+  margin-top: 20px;
+  transition: transform 0.2s, box-shadow 0.2s; /* Smooth hover effect */
+}
+
+
+/* Optional: Hover Effect */
+.disease-panel:hover {
+  transform: translateY(-5px); /* Slight lift effect */
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.1); /* Enhanced shadow on hover */
+}
+
+
+.disease-panel h2 {
+  font-size: 1.5em;
+  color: #007acc;
+  margin-bottom: 1em;
+}
+
+.risk-indicator {
+  color: #fff;
+  font-size: 1.2em;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1em;
+}
+
+.info {
+  font-size: 1em;
+  line-height: 1.5;
+}
+
+.info p {
+  margin: 0.5em 0;
+}
+
+
+@media (max-width: 768px) {
+    .disease-banner {
+        flex-direction: row; /* Keep side by side until smaller screens */
+        justify-content: center; /* Center-align banners */
+    }
+    
+    .disease-panel {
+        flex: 1 1 48%; /* Allow wrapping with two banners per row on medium screens */
+    }
+}
+
+@media (max-width: 500px) {
+    .disease-banner {
+        flex-direction: column; /* Stack only on very small screens */
+    }
+    
+    .disease-panel {
+        width: 100%; /* Full width for small screens */
+        max-width: 100%;
+    }
+}
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.custom-tooltip {
+  visibility: hidden;
+  background-color: #333;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  white-space: nowrap;
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tooltip-container:hover .custom-tooltip {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3),
+              0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.device-name {
+  display: inline-block;
+  padding: 15px 12px;
+  border-radius: 6px;
+  background-color: green;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  line-height: 1.2;
+  vertical-align: middle;
+  margin: 0; /* Remove margin-bottom if not needed */
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.device-name:hover {
+  transform: translateY(-5px);
+  background-color: teal;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2),
+              0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.battery-wrapper {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+}
+
+/* Base style for all segments */
+.battery-icon .battery-segment {
+  flex: 1;
+  height: 100%;
+  background-color: #ccc; /* default unfilled */
+  border-radius: 2px;
+}
+
+.battery-low .battery-segment:nth-child(1) {
+  background-color: red;
+}
+
+/* MEDIUM: Fill first 2 segments black */
+.battery-medium .battery-segment {
+  background-color: #ccc;
+}
+.battery-medium .battery-segment:nth-child(-n+2) {
+  background-color: black;
+}
+
+.battery-high .battery-segment:nth-child(-n+3) {
+  background-color: black;
+}
+
+/* FULL: All segments green */
+.battery-full .battery-segment {
+  background-color: green;
+}
+
+/* Battery container styling */
+.battery-icon {
+  display: flex;
+  width: 52px;
+  height: 22px;
+  gap: 3px;
+  border: 2px solid #888;
+  border-radius: 3px;
+  padding: 1px;
+  position: relative;
+}
+
+/* Battery tip (on the left = + pole) */
+.battery-icon::after {
+  content: '';
+  position: absolute;
+  right: -5px; /* space from border */
+  top: 50%;
+  transform: translateY(-50%); /* ✅ vertical center fix */
+  width: 4px;
+  height: 10px;
+  background-color: #888;
+  border-radius: 1px;
+}
+
+.reset-button {
+  font-size: 1em;
+  font-weight: bold;
+  color: #000;
+  background-color: #ffd700; /* bright yellow */
+  padding: 15px 12px; /* Match .device-name padding */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 0px;
+  line-height: 1.2; /* Match expected vertical alignment */
+  vertical-align: middle; /* Align inline-block elements properly */
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reset-button:hover {
+  background-color: #ffcc00;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 500px) {
+  .device-name-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 2em;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  max-width: 400px;
+  width: 90%;
+}
+
+.modal-content p {
+  font-size: 1.2em;
+  margin-bottom: 1.5em;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+}
+
+.cancel-button {
+  background-color: #ccc;
+  color: #333;
+  border: none;
+  padding: 0.7em 1.4em;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cancel-button:hover {
+  background-color: #bbb;
+}
+
+.confirm-button {
+  background-color: #ffd700;
+  color: #000;
+  border: none;
+  padding: 0.7em 1.4em;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.confirm-button:hover {
+  background-color: #ffcc00;
+}
+</style>
+
+
+
+  <!-- Main Header -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <!-- Navigation for secondary menu -->
+    <nav class="nav-menu nav-secondary-container" role="navigation">
+      <div class="nav-secondary">
+        <ul id="secondary-menu" class="menu">
+          <li id="menu-item-56639" class="menu-item"><a href="/services_ka">მომსახურებები</a></li>
+          <li id="menu-item-56640" class="menu-item"><a href="/faq_ka">კითხვები</a></li>
+          <li id="menu-item-56641" class="menu-item"><a href="/services_ka">ფასები</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Title area with logo -->
+    <div class="title-area">
+      <h1 class="site-title">
+        <a href="/ka">
+          <img src="./images/4.png" class="card-img-top" alt="agro_logo" 
+               style="width: 100%; max-width: 300px; height: auto;">
+        </a>
+      </h1>
+    </div>
+
+    <!-- Navigation for primary menu -->
+    <nav class="nav-menu nav-primary-container" role="navigation">
+      <div class="nav-primary">
+        <ul id="primary-menu" class="menu">
+          <li id="menu-item-56635" class="menu-item"><a href="/about_ka">ჩვენს შესახებ</a></li>
+          <li id="menu-item-56636" class="menu-item"><a href="/about_ka">ბლოგი</a></li>
+          <li id="menu-item-56637" class="menu-item"><a href="/contact_ka">კონტაქტი</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  
+  <hr class="custom-hr">
+
+
+
+<main class="main-content">
+  <% devicesData.forEach(device => { %>
+    <section class="weather-data-wrapper">
+      <!-- Device Name Section -->
+<div class="device-name-wrapper" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+  <div class="tooltip-container">
+    <h2 class="device-name" onclick="editDeviceName('<%= device.device_id %>', '<%= device.device_name %>')">
+      მოწყობილობის #: <%= device.device_id %> - Name: <%= device.device_name %>
+    </h2>
+    <span class="custom-tooltip">დააჭირეთ აქ და შეცვალეთ სახელი</span>
+  </div>
+
+<div class="tooltip-container">
+  <button class="reset-button" onclick="showResetModal('<%= device.device_id %>')">
+    🔄 რისკის განახლება
+  </button>
+  <span class="custom-tooltip">ვენახის შეწამვლის შემდეგ, დააჭირეთ რომ განაახლოთ რისკი.</span>
+</div>
+</div>
+
+<div class="battery-wrapper" title="Battery: <%= device.battery %>%">
+  <div class="battery-icon <%= device.batteryClass %>">
+    <div class="battery-segment"></div>
+    <div class="battery-segment"></div>
+    <div class="battery-segment"></div>
+    <div class="battery-segment"></div>
+  </div>
+<span style="margin-left: 8px;">ელემენტი: <%= device.battery %>%&nbsp;</span>
+
+</div>
+ინფორმაცია განახლებულია: <%= device.timestamp %>
+</div>
+      
+      
+      <!-- Rain Totals Section -->
+      <div class="rain-totals-wrapper">
+        <% [1, 2, 3, 4, 5, 6, 7].forEach(day => { %>
+          <div class="rain-total-box">
+            <%= device[`total_rain_${day}d`] %> მმ - <%= day %>დღე
+          </div>
+        <% }) %>
+      </div>
+
+<section class="disease-banner">
+  <div class="disease-panel">
+    <h2>ჭრაქი</h2>
+    
+    <!-- Dynamic Risk Indicator -->
+    <div class="risk-indicator" style="background-color: 
+      <% if (device.downyMildew === 1) { %>green<% } 
+        else if (device.downyMildew === 2) { %>green<% } 
+        else if (device.downyMildew === 3) { %>green<% }
+        else if (device.downyMildew === 4) { %>#ffd700<% }
+        else if (device.downyMildew === 5) { %>#FF9800<% }
+        else if (device.downyMildew === 6) { %>red<% } %>">
+      <% if (device.downyMildew === 1) { %>
+        Risk: Low
+      <% } else if (device.downyMildew === 2) { %>
+        Risk: Low
+      <% } else if (device.downyMildew === 3) { %>
+        Risk: Low
+      <% } else if (device.downyMildew === 4) { %>
+        Risk: Moderate
+      <% } else if (device.downyMildew === 5) { %>
+        Risk: High
+      <% } else if (device.downyMildew === 6) { %>
+        Critical!
+      <% } %>
+    </div>
+
+    <div class="info">
+      <!-- Other content remains the same -->
+      <p><strong>10:10:24 პირობა შესრულდა? </strong>
+        <% if (device.downyMildew >= 2) { %>კი<% } else { %>არა<% } %>
+      </p>
+      <p><strong>ზოოსპორები გააქტიურდა? </strong>
+        <% if (device.downyMildew >= 3) { %>კი<% } else { %>არა<% } %>
+      </p>
+      <p><strong>პირველადი ინფიცირება მოხდა? </strong>
+        <% if (device.downyMildew >= 4) { %>კი<% } else { %>არა<% } %>
+      </p>
+      <p><strong>ინფექციის გავრცელების რისკი:</strong>       
+      <% if (device.downyMildew === 1) { %>
+        დაბალი
+      <% } else if (device.downyMildew === 2) { %>
+        დაბალი
+      <% } else if (device.downyMildew === 3) { %>
+        დაბალი
+      <% } else if (device.downyMildew === 4) { %>
+        საშუალო
+      <% } else if (device.downyMildew === 5) { %>
+        მაღალი
+      <% } else if (device.downyMildew === 6) { %>
+        კრიტიკული!
+      <% } %></p>
+    </div>
+  </div>
+
+
+  <!-- Static Disease Panel 2 -->
+<div class="disease-panel">
+  <h2>ნაცარი</h2>
+
+  <!-- Dynamic Risk Indicator based on risk index -->
+  <div class="risk-indicator" style="background-color: 
+    <% if (device.powderyMildew < 40) { %>green<% } 
+      else if (device.powderyMildew < 60) { %>#ffd700<% } 
+      else if (device.powderyMildew < 70) { %>#FF9800<% } 
+      else { %>red<% } %>">
+    <% if (device.powderyMildew < 40) { %>
+      რისკი: დაბალი
+    <% } else if (device.powderyMildew < 60) { %>
+      რისკი: საშუალო
+    <% } else if (device.powderyMildew < 70) { %>
+      რისკი: მაღალი
+    <% } else { %>
+      კრიტიკული!
+    <% } %>
+  </div>
+
+  <div class="info">
+    <p><strong>რისკის ინდექსის ქულა:</strong> 
+    <%= device.powderyMildew %></p>
+    <p><strong>ქმედება:</strong> 
+      <% if (device.powderyMildew >= 70) { %>რისკის დონე კრიტიკულია. უფრო ხშირი წამლობებია საჭირო!<% } 
+         else if (device.powderyMildew >= 60) { %>რისკის დონე მაღალია. ხშირი წამლობებია საჭირო.<% } 
+         else if (device.powderyMildew >= 40) { %>რისკი საშუალო დონეზეა. გააგრძელეთ დაკვირვება და პრო-აქტიური წამლობა<% } 
+         else { %>რისკი მცირეა. გააგრძელეთ მონიტორინგი და პროაქტიური წამლობა<% } %>
+    </p>
+    <p><strong>წამლობის რეკომენდირებული ინტერვალი:</strong> 
+      <% if (device.powderyMildew >= 70) { %>5 დღეში ერთხელ ან უფრო ხშირად<% } 
+         else if (device.powderyMildew >= 60) { %>7 დღეში ერთხელ ან უფრო ხშირად<% } 
+         else if (device.powderyMildew >= 40) { %>10 დღეში ერთხელ ან უფრო ხშირად<% } 
+         else { %>14 დღეში ერთხელ ან უფრო ხშირად<% } %>
+    </p>
+
+  </div>
+</div>
+
+
+
+<div class="disease-panel">
+  <h2>წყლის დეფიციტი (VPD)</h2>
+
+  <!-- Visual Indicator based on current VPD -->
+  <div class="risk-indicator" style="background-color: 
+    <% if (device.currentVPD < 0.8) { %>#ffd700<% } 
+       else if (device.currentVPD < 1.5) { %>green<% } 
+       else if (device.currentVPD < 2.0) { %>#FF9800<% } 
+       else { %>red<% } %>">
+    
+    <% if (device.currentVPD < 0.8) { %>
+      ახლა: ტენიანი (სოკოს რისკი)
+    <% } else if (device.currentVPD < 1.5) { %>
+      ახლა: ოპტიმალური
+    <% } else if (device.currentVPD < 2.0) { %>
+      ახლა: საშუალო სტრესი
+    <% } else { %>
+      ახლა: კრიტიკული სტრესი
+    <% } %>
+  </div>
+
+  <!-- Info Section -->
+  <div class="info">
+    <p><strong>ახლა:</strong> 
+      <%= device.currentVPD !== null ? device.currentVPD.toFixed(2) + ' კპა' : 'მონაცემი არ არის' %>
+    </p>
+
+    <p><strong>3 დღის ტენდენცია:</strong> 
+      <% if (!device.vpdTrend || device.vpdTrend.stressedDays === undefined) { %>
+        მონაცემი არ არის
+      <% } else if (device.vpdTrend.stressedDays === 3) { %>
+        3 დღე მაღალი სტრესი
+      <% } else if (device.vpdTrend.stressedDays === 2) { %>
+        2 დღე მაღალი VPD
+      <% } else if (device.vpdTrend.stressedDays === 1) { %>
+        1 დღე მაღალი VPD
+      <% } else { %>
+        სტაბილური მდგომარეობა
+      <% } %>
+    </p>
+
+    <!-- Action -->
+    <p><strong>ქმედება:</strong>
+      <% if (!device.vpdTrend || device.vpdTrend.stressedDays === undefined) { %>
+        დააკვირდით
+      <% } else if (device.vpdTrend.stressedDays === 3) { %>
+        მორწყეთ სასწრაფოდ
+      <% } else if (device.vpdTrend.stressedDays === 2) { %>
+        მოემზადეთ მორწყვისთვის
+      <% } else if (device.vpdTrend.stressedDays === 1) { %>
+        დააკვირდით მოვლენების განვითარებას
+      <% } else { %>
+        გააგრძელეთ სტანდარტული მოვლა
+      <% } %>
+    </p>
+
+    <!-- Recommendation -->
+    <p><strong>რჩევა:</strong>
+      <% if (!device.vpdTrend || device.vpdTrend.stressedDays === undefined) { %>
+        დაელოდეთ ტენდენციას
+      <% } else if (device.vpdTrend.stressedDays >= 2) { %>
+        გაზარდეთ წყლის მიწოდება, არ გაფურჩქნოთ ზედმეტად
+      <% } else { %>
+        შეინარჩუნეთ არსებული რეჟიმი
+      <% } %>
+    </p>
+  </div>
+</div>
+</section>
+
+
+    </section>
+  <% }) %>
+
+
+  <!-- Form for Editing Device Name -->
+  <div id="edit-device-name" style="display: none;">
+    <input type="text" id="new-device-name" placeholder="Enter new device name" />
+    <button class="edit-button" onclick="saveDeviceName()">OK</button>
+  </div>
+  
+  <!-- Reset Confirmation Modal -->
+<div id="resetModal" class="modal-overlay" style="display: none;">
+  <div class="modal-content">
+    <p>დარწმუნებული ხართ რომ გსურთ დაავადების რისკის განახლება ამ მოყობილობისთვის? რისკი უნდა დარესეტდეს ყოველი შეწამვლის შემდეგ რაც შეიძლება დროულად.</p>
+    <div class="modal-buttons">
+      <button class="cancel-button" onclick="closeResetModal()">არა</button>
+      <form id="resetForm" method="POST" action="/reset_disease_state" style="display: inline;">
+        <input type="hidden" name="device_id" id="modalDeviceId">
+        <input type="hidden" name="lang" value="ka">
+        <button type="submit" class="confirm-button">✅ ვეთანხმები</button>
+      </form>
+
+    </div>
+  </div>
+</div>
+</main>
+
+
+<script>
+  let deviceId = null;
+  let chart;
+
+  // Function to allow editing of device name
+function editDeviceName(id, name) {
+    deviceId = id;
+    const inputField = document.getElementById('new-device-name');
+    inputField.value = name;
+
+    const form = document.getElementById('edit-device-name');
+    const deviceNameElement = event.target; // Get the clicked element
+
+    // Position the form dynamically near the clicked device name
+    const rect = deviceNameElement.getBoundingClientRect();
+    form.style.position = 'absolute';
+    form.style.top = `${rect.bottom + window.scrollY + 0}px`; // Slightly below the element
+    form.style.left = `${rect.left}px`;
+
+    form.style.display = 'block';
+}
+
+
+  // Function to save the new device name
+  function saveDeviceName() {
+    const newName = document.getElementById('new-device-name').value;
+    if (newName.trim() !== '') {
+      fetch('/update-device-name', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          device_id: deviceId,
+          new_device_name: newName,
+        }),
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          alert('მოწყობილობის სახელი წარმატებით შეიცვალა!');
+          location.reload(); // Reload the page to reflect changes
+        } else {
+          alert('Failed to update device name');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while updating the device name');
+      });
+    }
+  }
+  
+  
+  function showResetModal(deviceId) {
+  document.getElementById('modalDeviceId').value = deviceId;
+  document.getElementById('resetModal').style.display = 'flex';
+}
+
+function closeResetModal() {
+  document.getElementById('resetModal').style.display = 'none';
+}
+
+  // Show success popup after form submit, if the server redirects with a success flag
+  document.addEventListener('DOMContentLoaded', () => {
+    const url = new URL(window.location.href);
+    const resetSuccess = url.searchParams.get('reset') === 'success';
+
+    if (resetSuccess) {
+      // Show success popup
+      const popup = document.createElement('div');
+      popup.textContent = "✅ დაავადების რისკი განახლდა";
+
+      Object.assign(popup.style, {
+        position: 'fixed',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%)',
+        backgroundColor: '#4caf50',
+        color: 'white',
+        padding: '20px 30px',
+        borderRadius: '10px',
+        boxShadow: '0 10px 30px rgba(0,0,0,0.25)',
+        fontSize: '18px',
+        zIndex: 9999,
+        textAlign: 'center',
+        maxWidth: '90%',
+        lineHeight: '1.5',
+      });
+
+      document.body.appendChild(popup);
+
+      setTimeout(() => {
+        popup.style.transition = 'opacity 0.5s ease';
+        popup.style.opacity = '0';
+        setTimeout(() => popup.remove(), 500);
+      }, 2500);
+
+      // Remove query parameter from URL (without reloading)
+      url.searchParams.delete('reset');
+      window.history.replaceState({}, document.title, url.pathname);
+    }
+  });
+  
+</script>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+
+<%- include('partials/footer') %>

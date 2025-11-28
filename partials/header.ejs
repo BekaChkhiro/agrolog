@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="<%= typeof description !== 'undefined' ? description : 'Creating automatic logs for agroindustry' %>">
+
+  <!-- Open Graph meta tags for Facebook -->
+  <meta property="og:title" content="<%= typeof title !== 'undefined' ? title : 'Agrolog' %>">
+  <meta property="og:description"
+    content="<%= typeof description !== 'undefined' ? description : 'Creating automatic logs for agroindustry' %>">
+  <meta property="og:image"
+    content="<%= typeof image !== 'undefined' ? image : 'https://agrolog.ge/images/temp_control.jpg' %>">
+  <meta property="og:url" content="https://agrolog.ge">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter meta tags -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="<%= typeof title !== 'undefined' ? title : 'Agrolog' %>">
+  <meta property="twitter:description"
+    content="<%= typeof description !== 'undefined' ? description : 'Creating automatic logs for agroindustry' %>">
+  <meta property="twitter:image"
+    content="<%= typeof image !== 'undefined' ? image : 'https://agrolog.ge/images/temp_control.jpg' %>">
+
+  <title>
+    <%= typeof title !=='undefined' ? title : 'Agrolog' %>
+  </title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-M1kIXR8I9uNtaapLmg+dnpNVCnq+vsvvym0HXn2QlAyqHdtP8nmvGHh0kDhYZtHxgN1VDD/TmyE3pROUBkx+Jw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Global Inline Styles -->
+  <style>
+    :root {
+      --primary-color: #007ad2;
+      --secondary-color: #0056b3;
+      --text-color: #333;
+      --bg-color: #f8f9fa;
+      --card-bg: #ffffff;
+      --border-radius: 12px;
+      --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: var(--primary-color) !important;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 1rem !important;
+      padding: 0.5rem 1rem !important;
+      border-radius: 6px;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Cards */
+    .custom-card {
+      background: var(--card-bg);
+      border: none !important;
+      border-radius: var(--border-radius) !important;
+      box-shadow: var(--box-shadow);
+      transition: var(--transition);
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .custom-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-img-top {
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      color: var(--primary-color);
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      border: none;
+      padding: 0.6rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary-color);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--primary-color) !important;
+      color: white;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    /* Utilities */
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      color: var(--primary-color);
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background-color: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: rgba(0, 122, 210, 0.1);
+      color: var(--primary-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Responsive Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="/images/4.png" alt="Agrolog Logo" height="40">
+        AGROLOG
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/services">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/faq">FAQ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/about">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/contact">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center ms-3">
+          <div class="flag-links me-3">
+            <a href="#" class="me-2 lang-switch" data-lang="ka"><img src="/images/georgian-flag.png" alt="KA" height="24"></a>
+            <a href="#" class="lang-switch active-lang" data-lang="en"><img src="/images/british-flag.png" alt="EN" height="24"></a>
+          </div>
+          <a href="/login" class="text-white">
+            <i class="bi bi-person-circle fs-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <script>
+    // Language switcher functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const langSwitches = document.querySelectorAll('.lang-switch');
+
+      // Page mapping: English -> Georgian
+      const pageMap = {
+        '/': '/home_ka',
+        '/home': '/home_ka',
+        '/services': '/services_ka',
+        '/faq': '/faq_ka',
+        '/about': '/about_ka',
+        '/contact': '/contact_ka',
+        '/terms': '/terms_ka',
+        '/login': '/login_ka',
+        '/register': '/register_ka',
+        '/profile': '/profile_ka',
+        '/my_QR_codes': '/my_QR_codes_ka',
+        '/qr': '/qr_ka',
+        '/elabel': '/elabel_ka',
+        '/cellar': '/cellar_ka',
+        '/weather_monitoring': '/weather_monitoring_ka',
+        '/disease_forecast': '/disease_forecast_ka'
+      };
+
+      // Create reverse mapping: Georgian -> English
+      const reversePageMap = {};
+      for (const [en, ka] of Object.entries(pageMap)) {
+        reversePageMap[ka] = en;
+      }
+
+      langSwitches.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetLang = this.dataset.lang;
+          let currentPath = window.location.pathname;
+          let newPath;
+
+          if (targetLang === 'ka') {
+            // Switch to Georgian
+            if (pageMap[currentPath]) {
+              newPath = pageMap[currentPath];
+            } else if (currentPath.endsWith('_ka')) {
+              newPath = currentPath; // Already Georgian
+            } else {
+              newPath = currentPath + '_ka';
+            }
+          } else {
+            // Switch to English
+            if (reversePageMap[currentPath]) {
+              newPath = reversePageMap[currentPath];
+            } else if (currentPath.endsWith('_ka')) {
+              newPath = currentPath.replace('_ka', '');
+            } else {
+              newPath = currentPath; // Already English
+            }
+          }
+
+          window.location.href = newPath;
+        });
+      });
+    });
+  </script>
+
+  <div style="padding-top: 80px;"> <!-- Spacer for fixed navbar -->

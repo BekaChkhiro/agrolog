@@ -1,0 +1,604 @@
+<%- include('partials/header') %>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+#edit-device-name {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+  
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f4f8;
+    color: #333;
+}
+
+.header {
+    background: #007acc;
+    color: #fff;
+    padding: 1em 0;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.main-content {
+    padding: 2em;
+}
+
+  .weather-data-wrapper {
+    /* Optional: if you want the wrapper to have a border or background */
+    padding: 1.5em;
+    margin: 10px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .weather-data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5em;
+  }
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5em;
+    text-align: center;
+    font-size: 16px; /* Adjust this value as needed */
+}
+
+
+.card h2 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #007acc;
+}
+
+.card p {
+    margin: 0.5em 0 0;
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+.graph-section {
+    margin-top: 2em;
+    text-align: center;
+}
+
+.footer {
+    text-align: center;
+    padding: 1em;
+    background: #333;
+    color: #fff;
+}
+
+
+    /* Reset body margin and padding */
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+
+/* Full-width header */
+.site-header {
+  background-color: white;
+  color: navy;
+  padding: 0px 0;
+  margin-top: 80px;  /* Start the header after the navbar */
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+    .site-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* Navigation menu */
+    .nav-menu {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .nav-menu li {
+      display: inline-block;
+      margin-right: 35px;
+    }
+
+    .nav-menu a {
+      color: navy;
+      text-decoration: none;
+    }
+
+    .nav-menu .menu-item a:hover {
+      text-decoration: underline;
+    }
+
+    .title-area h1 a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Menu toggle and search toggle buttons */
+    .menu-toggle, .search-toggle {
+      background: none;
+      border: none;
+      color: white;
+    }
+
+    .menu-toggle svg, .search-toggle svg {
+      fill: white;
+    }
+    
+    .bg-body-tertiary {
+  background-color: blue;
+}
+
+.custom-hr {
+  height: 3px;
+  width: 80%;
+  background-color: navy;
+  border: none;
+  margin: auto; /* Center the HR */
+      opacity: 1;              /* Ensure full opacity */
+    filter: none;            /* Remove any inherited filters */
+
+}
+
+.custom-rounded {
+  border-radius: 35px; /* Adjust the value as needed */
+}
+
+.custom-card {
+  border: 8px solid navy; /* Border color and width */
+  border-radius: 43px;   /* Rounded corners */
+}
+
+
+.custom-link {
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+}
+
+.device-name {
+  font-size: 1em;
+  font-weight: bold;
+  color: #fff;
+  background: green; /* Background color for the banner effect */
+  padding: 1em;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 1em; /* Space below the banner */
+  display: inline-block;
+}
+
+/* General card styling */
+.card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 1.5em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;   /* Stack elements vertically */
+    justify-content: center;
+    align-items: center;      /* Center content horizontally */
+    margin-bottom: 15px;      /* Space between cards */
+}
+
+/* Styling for parameter name (e.g., Temperature, Humidity) */
+.card .parameter-name {
+    font-size: 26px;          /* Font size for parameter names */
+    font-weight: bold;        /* Bold font for better visibility */
+    margin-bottom: 5px;       /* Space between parameter name and value */
+}
+
+/* Styling for parameter value (e.g., temperature value, humidity value) */
+.card .parameter-value {
+    font-size: 25px;          /* Font size for parameter values */
+    font-weight: bold;
+}
+
+.rain-totals-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+
+.device-name-wrapper {
+  margin-bottom: 20px; /* Add spacing between devices */
+}
+
+.rain-totals-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Allow boxes to wrap on smaller screens */
+  gap: 10px; /* Add spacing between boxes */
+  justify-content: flex-start; /* Align boxes to the left */
+}
+
+.rain-total-box {
+  background-color: #f7f7f7;
+  border: 1px solid #ddd;
+  box-sizing: border-box; /* Include padding and border in width/height */
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #0056b3;
+  text-align: center;
+}
+
+.button-ok {
+  padding: 8px 16px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.button-ok:hover {
+  background-color: #005a99;
+}
+
+
+
+/* For very small screens */
+@media (max-width: 480px) {
+  .rain-total-box {
+    flex: 1 1 100%; /* Make each box take the full width of the container */
+    max-width: 100%;
+  }
+}
+</style>
+
+
+
+  <!-- Main Header -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <!-- Navigation for secondary menu -->
+    <nav class="nav-menu nav-secondary-container" role="navigation">
+      <div class="nav-secondary">
+        <ul id="secondary-menu" class="menu">
+          <li id="menu-item-56639" class="menu-item"><a href="/services_ka">მომსახურებები</a></li>
+          <li id="menu-item-56640" class="menu-item"><a href="/faq_ka">კითხვები</a></li>
+          <li id="menu-item-56641" class="menu-item"><a href="/services_ka">ფასები</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Title area with logo -->
+    <div class="title-area">
+      <h1 class="site-title">
+        <a href="/ka">
+          <img src="./images/4.png" class="card-img-top" alt="agro_logo" 
+               style="width: 100%; max-width: 300px; height: auto;">
+        </a>
+      </h1>
+    </div>
+
+    <!-- Navigation for primary menu -->
+    <nav class="nav-menu nav-primary-container" role="navigation">
+      <div class="nav-primary">
+        <ul id="primary-menu" class="menu">
+          <li id="menu-item-56635" class="menu-item"><a href="/about_ka">ჩვენს შესახებ</a></li>
+          <li id="menu-item-56636" class="menu-item"><a href="/about_ka">ბლოგი</a></li>
+          <li id="menu-item-56637" class="menu-item"><a href="/contact_ka">კონტაქტი</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+  
+  <hr class="custom-hr">
+
+
+
+<main class="main-content">
+  <% devicesData.forEach(device => { %>
+    <section class="weather-data-wrapper">
+      
+<div class="device-name-wrapper">
+<h2 class="device-name" onclick="editDeviceName('<%= device.device_id %>', '<%= device.device_name %>', this)">
+  მოწყობილობის #: <%= device.device_id %> - Name: <span id="device-name-<%= device.device_id %>"><%= device.device_name %></span>
+</h2>
+<div><h6>წვიმის რაოდენობა კუმულატიურად</h6></div>
+<div class="rain-totals-wrapper">
+  <% [1, 2, 3, 4, 5, 6, 7, 30, 365].forEach(day => { %>
+    <div class="rain-total-box">
+      <%= Number(device[`total_rain_${day}d`]).toFixed(1) %> მმ - <%= day %>დღე
+    </div>
+  <% }) %>
+</div>
+</div>
+
+
+      <p>
+          ინფორმაცია განახლებულია: <%= device.timestamp %>
+      </p>
+
+      <div class="weather-data">
+        <% if (device.data) { %>
+          
+<div class="card temperature" data-device-id="<%= device.device_id %>" data-metric="temperature">
+  <div class="parameter-name">ტემპერატურა:</div>
+  <div class="parameter-value"><%= device.data.temperature %>°C</div>
+</div>  
+
+<div class="card humidity" data-device-id="<%= device.device_id %>" data-metric="humidity">
+  <div class="parameter-name">ტენიანობა:</div>
+  <div class="parameter-value"><%= device.data.humidity %>%</div>
+</div>
+<div class="card dew" data-device-id="<%= device.device_id %>" data-metric="dew_point">
+  <div class="parameter-name">ნამი:</div>
+  <div class="parameter-value"><%= device.data.dew_point %>°C</div>
+</div>
+<div class="card rain" data-device-id="<%= device.device_id %>" data-metric="rain_mm">
+  <div class="parameter-name">წვიმა:</div>
+  <div class="parameter-value"><%= device.data.rain_mm %>მმ</div>
+</div>
+<div class="card pressure" data-device-id="<%= device.device_id %>" data-metric="pressure">
+  <div class="parameter-name">წნევა:</div>
+  <div class="parameter-value"><%= device.data.pressure %>პა</div>
+</div>
+
+
+        <% } else { %>
+          <p>No weather data available for this device.</p>
+        <% } %>
+      </div>
+    </section>
+  <% }) %>
+
+  <div class="graph-section">
+    <canvas id="historicalChart"></canvas>
+  </div>
+
+  <!-- The form for editing device name -->
+  <div id="edit-device-name" style="display: none;">
+    <input type="text" id="new-device-name" />
+    <button class="edit-button" onclick="saveDeviceName()">OK</button>
+  </div>
+  
+  
+
+</main>
+
+
+
+<script>
+  let deviceId = null;
+  let chart;
+  let currentMetric = 'temperature';
+  let currentPeriod = '24h';
+
+function editDeviceName(id, name, element) {
+  deviceId = id;
+  const inputField = document.getElementById('new-device-name');
+  inputField.value = name;
+  const form = document.getElementById('edit-device-name');
+  const rect = element.getBoundingClientRect();
+  form.style.position = 'absolute';
+  form.style.top = `${rect.bottom + window.scrollY}px`;
+  form.style.left = `${rect.left}px`;
+  form.style.display = 'block';
+}
+
+function saveDeviceName() {
+  const newName = document.getElementById('new-device-name').value;
+  if (newName.trim() !== '') {
+    fetch('/update-device-name', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ device_id: deviceId, new_device_name: newName }),
+    })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          const nameSpan = document.getElementById(`device-name-${deviceId}`);
+          if (nameSpan) nameSpan.textContent = newName;
+
+          document.getElementById('edit-device-name').style.display = 'none';
+        } else {
+          alert('Failed to update device name');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while updating the device name');
+      });
+  }
+}
+
+  function formatTimestamps(timestamps, period) {
+    return timestamps.map(ts => {
+      const date = new Date(ts);
+      if (period === '24h') {
+          return `${date.getDate()} ${date.getHours().toString().padStart(2, '0')}:00`;
+        }
+      if (period === '7d') {
+      const day = date.getDate();
+      const month = date.getMonth() + 1;
+      const hour = date.getHours();
+          return `${month}/${day} ${hour.toString().padStart(2, '0')}:00`;
+        }
+
+        else if (period === '30d') {
+        return `${date.getMonth() + 1}/${date.getDate()}`;
+      } else {
+        return `${date.getFullYear()}-W${getISOWeek(date)}`;
+      }
+    });
+  }
+
+  function getISOWeek(date) {
+    const target = new Date(date.valueOf());
+    const dayNr = (date.getDay() + 6) % 7;
+    target.setDate(target.getDate() - dayNr + 3);
+    const firstThursday = new Date(target.getFullYear(), 0, 4);
+    const diff = target - firstThursday;
+    return Math.ceil(1 + diff / (7 * 24 * 60 * 60 * 1000));
+  }
+
+  function updateChart(metric, deviceId) {
+    const period = document.getElementById('period-selector').value;
+    currentMetric = metric;
+    currentPeriod = period;
+if (!deviceId) return;
+
+    fetch(`/get-weather-data?metric=${metric}&device_id=${deviceId}&period=${period}`)
+      .then(response => response.json())
+      .then(data => {
+        const timestamps = formatTimestamps(data.timestamps, period);
+
+        if (typeof data.data[0] === 'object') {
+          chart.data.datasets = [
+            {
+              label: 'მინიმალური',
+              data: data.data.map(d => d.min),
+              backgroundColor: 'rgba(255, 99, 132, 0.2)',
+              borderColor: 'rgba(255, 99, 132, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'საშუალო',
+              data: data.data.map(d => d.mean),
+              backgroundColor: 'rgba(54, 162, 235, 0.2)',
+              borderColor: 'rgba(54, 162, 235, 1)',
+              borderWidth: 1
+            },
+            {
+              label: 'მაქსიმალური',
+              data: data.data.map(d => d.max),
+              backgroundColor: 'rgba(255, 206, 86, 0.2)',
+              borderColor: 'rgba(255, 206, 86, 1)',
+              borderWidth: 1
+            }
+          ];
+        } else {
+          chart.data.datasets = [
+            {
+              label: metric.charAt(0).toUpperCase() + metric.slice(1),
+              data: data.data,
+              backgroundColor: 'rgba(75, 192, 192, 0.2)',
+              borderColor: 'rgba(75, 192, 192, 1)',
+              borderWidth: 1
+            }
+          ];
+        }
+
+        chart.data.labels = timestamps;
+        chart.update();
+      })
+      .catch(error => {
+        console.error('Error fetching data:', error);
+        alert('Error fetching weather data.');
+      });
+  }
+
+  function initializeChart() {
+    const ctx = document.getElementById('historicalChart').getContext('2d');
+    chart = new Chart(ctx, {
+      type: 'bar',
+      data: { labels: [], datasets: [] },
+      options: { responsive: true, scales: { y: { beginAtZero: true } } }
+    });
+
+    const cardElements = document.querySelectorAll('.card');
+    cardElements.forEach(card => {
+      card.addEventListener('click', function () {
+        const metric = card.getAttribute('data-metric');
+        const deviceId = card.getAttribute('data-device-id');
+        updateChart(metric, deviceId);
+      });
+    });
+
+    document.getElementById('period-selector').addEventListener('change', function () {
+      if (deviceId && currentMetric) {
+        updateChart(currentMetric, deviceId);
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const periodControl = document.createElement('div');
+    periodControl.style.textAlign = 'center';
+    periodControl.innerHTML = `
+  <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+    <label for="device-selector">მოწყობილობა:</label>
+    <select id="device-selector">
+      <% devicesData.forEach((device, index) => { %>
+        <option value="<%= device.device_id %>" <%= index === 0 ? 'selected' : '' %>>
+          <%= device.device_name || device.device_id %>
+        </option>
+      <% }) %>
+    </select>
+
+    <label for="metric-selector">პარამეტრი:</label>
+    <select id="metric-selector">
+      <option value="temperature" selected>ტემპერატურა</option>
+      <option value="humidity">ტენიანობა</option>
+      <option value="dew_point">ნამი</option>
+      <option value="rain_mm">წვიმა</option>
+      <option value="pressure">წნევა</option>
+    </select>
+
+    <label for="period-selector">პერიოდი:</label>
+    <select id="period-selector">
+      <option value="24h" selected>24 საათი</option>
+      <option value="7d">7 დღე</option>
+      <option value="30d">30 დღე</option>
+      <option value="1y">1 წელი</option>
+    </select>
+
+    <button id="load-chart-btn" class="button-ok">თანხმობა</button>
+  </div>
+`;
+    document.querySelector('.graph-section').prepend(periodControl);
+    initializeChart();
+    
+    document.getElementById('load-chart-btn').addEventListener('click', () => {
+  const selectedDevice = document.getElementById('device-selector').value;
+  const selectedMetric = document.getElementById('metric-selector').value;
+  const selectedPeriod = document.getElementById('period-selector').value;
+
+  deviceId = selectedDevice;
+  currentMetric = selectedMetric;
+  currentPeriod = selectedPeriod;
+
+  updateChart(currentMetric, deviceId);
+});
+  });
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+
+<%- include('partials/footer') %>

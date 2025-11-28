@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+     <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGROLOG</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <style>
+  
+.text-frame {
+    min-height: 100px; /* Set a minimum height */
+    overflow: auto; /* Add scrollbars if content overflows */
+    word-wrap: break-word; /* Wrap long words */
+}
+
+
+
+  
+    .feature-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 0.75rem;
+    }
+    /* Style for the table */
+        table {
+            border-collapse: collapse; /* Collapse border spacing */
+            width: 100%; /* Set table width to fill container */
+            border-width: 15px; /* Change border thickness */
+        }
+
+  th {
+            background-color: maroon; /* Blue background color */
+            color: #fff; /* White text color */
+            text-align: left;
+            padding: 8px;
+            border: 1px solid black;
+        }
+ 
+        td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+            color: #333; /* Default text color */
+            border: 1px solid #dddddd;
+        }
+
+        /* Change cell color */
+        /* For example, changing the color of the first cell in each row */
+        tr:nth-child(odd) td:first-child {
+            background-color: #f0f0f0; /* Light gray */
+        }
+
+        /* For example, changing the color of the second cell in each row */
+        tr:nth-child(even) td:nth-child(2) {
+            background-color: #c0c0c0; /* Dark gray */
+            color: #fff; /* White text color */
+        }
+        
+        .download-button {
+            display: inline-block;
+            background-color: #007ad2;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .download-button:hover {
+            background-color: #45a049;
+        }
+  </style>
+   
+  <style>
+          /* Style for the square frame */
+        .square-frame {
+            width: 350px; /* Adjust the width as needed */
+            border: 2px solid #000; /* Black border */
+            border-radius: 15px; /* Rounded corners */
+            overflow: auto; /* Enable scrolling if content exceeds frame size */
+            margin: 0 auto; /* Center horizontally */
+            background-color: #f0f8ff; /* Background color */
+        }
+
+    
+
+
+        /* Style for the content inside the square frame */
+        .frame-content {
+            padding: 10px; /* Add padding to separate content from border */
+        }
+        
+   </style>
+  
+</head>
+
+<body>
+    
+  <%- include('partials/headerka') %>
+
+
+  <div class="px-4 pt-4 my-5 text-center border-bottom">
+<br>
+ 
+
+    <div class="square-frame" >
+        <div class="frame-content">
+           
+            <h2><%= brand %>-ს ეტიკეტი</h2>
+            <table>
+                 <table>
+        <thead>
+            <tr>
+                <th>ბრენდის დასახელება:</th>
+                <th><%= brand %></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>პროდუქტი:</td>
+                <td><%= product %></td>
+            </tr>
+            <tr>
+                <td>წარმოებულია:</td>
+                <td><%= country %></td>
+            </tr>
+            <tr>
+                <td>მოსავლის წელი</td>
+                <td><%= vintage %></td>
+            </tr>
+            <tr>
+                <td>ლოტი</td>
+                <td><%= lot %></td>
+            </tr>
+            <tr>
+                <td>დამატებული გოგირდი:</td>
+                <td><%= sulfites %></td>
+            </tr>
+            <tr>
+                <td>ალკოჰოლი (%):</td>
+                <td><%= alcohol %></td>
+            </tr>
+            <tr>
+                <td>ენერგეტიკული ღირებულება კკალ/100მლ:</td>
+                <td><%= cal %></td>
+            </tr>
+            <tr>
+                <td>ენერგეტიკული ღირებულება კჯოული/100მლ:</td>
+                <td><%= kj %></td>
+            </tr>
+            <tr>
+                <td>ცხიმები გ/100მლ:</td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td>ნახშირწყლები ჯამურად გ/100მლ:</td>
+                <td><%= total_carbs %></td>
+            </tr>
+            <tr>
+                <td>შაქარი გ/100მლ:</td>
+                <td><%= sugar %></td>
+            </tr>
+            <tr>
+                <td>ცილა გ/100მლ:</td>
+                <td><%= protein %></td>
+            </tr>
+            <tr>
+                <td>მარილი გ/100მლ:</td>
+                <td>0</td>
+            </tr>
+        </tbody>
+    </table>
+          </table>
+        <h5>შემადგენლობა:</h5>
+        <% if (sulfites === 'no') { %>
+            <h6>მხოლოდ ყურძენი</h6>
+        <% } else { %>
+            <h6>ყურძენი, კალიუმის მეტაბისულფიტი. <%= ingredients %></h6>
+        <% } %>
+        <h5 style="color: Maroon;">ალერგენები:</h5>
+        <h6 style="color: Maroon;">შეიცავს სულფიტებს</h6>
+        
+        <div style="margin-top: 20px;">
+    <h5>Additional info:</h5>
+    <div class="text-frame" style="border: 1px solid #ddd; border-radius: 10px; padding: 10px; background-color: #fff;">
+        <%= text %>     
+    </div>
+</div>
+        
+            
+       </div>
+    </div>
+    <div>
+        <br>
+    <button class="download-button" onclick="downloadQR()">ჩამოტვირთეთ QR კოდი</button>
+    <br>
+    <!-- Display the QR code image -->
+    <img id="qrCode" src="/qr_codes/<%= id %>.png" alt="QR Code">
+    <hr>
+    <a class="btn btn-primary btn-lg" href="/my_QR_codes_ka" role="button" style="background-color: green;">თქვენი ეტიკეტები</a>
+    <hr>
+    
+    </div>
+        
+
+ <script>
+  function downloadQR() {
+    const qrCodeImage = document.getElementById('qrCode');
+    const downloadLink = document.createElement('a');
+    downloadLink.href = qrCodeImage.src;
+    downloadLink.download = 'QR_Code_LOT_<%= lot %>.png';
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+  }
+</script>
+
+
+
+           
+    
+    
+    
+    
+   
+
+
+
+<%- include('partials/footerka') %>

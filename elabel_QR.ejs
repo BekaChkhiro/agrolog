@@ -1,0 +1,844 @@
+  <%- include('partials/header') %>
+   
+<style>
+    .feature-icon {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 0.75rem;
+    }
+    /* Style for the table */
+        table {
+            border-collapse: collapse; /* Collapse border spacing */
+            width: 100%; /* Set table width to fill container */
+            border-width: 15px; /* Change border thickness */
+        }
+
+  th {
+            background-color: maroon; /* Blue background color */
+            color: #fff; /* White text color */
+            text-align: left;
+            padding: 8px;
+            border: 1px solid black;
+        }
+ 
+        td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+            color: #333; /* Default text color */
+            border: 1px solid #dddddd;
+        }
+
+        /* Change cell color */
+        /* For example, changing the color of the first cell in each row */
+        tr:nth-child(odd) td:first-child {
+            background-color: #f0f0f0; /* Light gray */
+        }
+
+        /* For example, changing the color of the second cell in each row */
+        tr:nth-child(even) td:nth-child(2) {
+            background-color: #c0c0c0; /* Dark gray */
+            color: #fff; /* White text color */
+        }
+
+          /* Style for the square frame */
+        .square-frame {
+            width: 350px; /* Adjust the width as needed */
+            border: 2px solid #000; /* Black border */
+            border-radius: 15px; /* Rounded corners */
+            overflow: auto; /* Enable scrolling if content exceeds frame size */
+            margin: 0 auto; /* Center horizontally */
+            background-color: #f0f8ff; /* Background color */
+        }
+
+
+        /* Style for the content inside the square frame */
+        .frame-content {
+            padding: 10px; /* Add padding to separate content from border */
+        }
+        
+</style>
+  
+
+<div class="px-4 pt-4 my-3 text-center border-bottom">
+  
+
+    <hr>
+ <div class="dropdown" style="margin-top: 10px; margin-right: 10px;">
+    <button class="btn btn-secondary dropdown-toggle" type="button" id="languageDropdown" data-bs-toggle="dropdown"
+      aria-expanded="false">
+      Choose Your Language
+    </button>
+    <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+      <!-- Add language options here -->
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('en')" selected>English</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('bg')">Bulgarian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('hr')">Croatian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('cz')">Czech</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('da')">Danish</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('nl')">Dutch</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('et')">Estonian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('fi')">Finnish</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('fr')">French</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('de')">German</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('el')">Greek</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('hu')">Hungarian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('ga')">Irish</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('it')">Italian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('lv')">Latvian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('lt')">Lithuanian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('mt')">Maltese</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('pl')">Polish</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('pt')">Portuguese</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('ro')">Romanian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('sk')">Slovak</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('sl')">Slovenian</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('es')">Spanish</a></li>
+<li><a class="dropdown-item" href="#" onclick="changeLanguage('sv')">Swedish</a></li>
+
+      <!-- Add other language options -->
+      <!-- Example: <li><a class="dropdown-item" href="#" onclick="changeLanguage('fr')">French</a></li> -->
+    </ul>
+  </div>
+    
+  <br>
+
+    <div class="square-frame" >
+               <div class="frame-content">
+            <!-- Add your HTML elements here -->
+            <h2><%= brand %>'s eLabel</h2>
+            <table>
+                 <table>
+        <thead>
+            <tr>
+                <th><span data-translate="brand"></span></th>
+                <th><%= brand %></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><span data-translate="product"></span></td>
+                <td><%= product %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="produced_in"></span></td>
+                <td><%= country %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="vintage"></span></td>
+                <td><%= vintage %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="lot"></span></td>
+                <td><%= lot %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="added_sulfites"></span></td>
+                <td><%= sulfites %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="alcohol"></span></td>
+                <td><%= alcohol %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="energy_cal"></span></td>
+                <td><%= cal %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="energy_kj"></span></td>
+                <td><%= kj %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="fat"></span></td>
+                <td>0</td>
+            </tr>
+            <tr>
+                <td><span data-translate="carbs"></span></td>
+                <td><%= total_carbs %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="sugar"></span></td>
+                <td><%= sugar %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="protein"></span></td>
+                <td><%= protein %></td>
+            </tr>
+            <tr>
+                <td><span data-translate="salt"></span></td>
+                <td>0</td>
+            </tr>
+        </tbody>
+    </table>
+                
+            </table>
+            <h5><span data-translate="ingredients"></span></h5>
+        <% if (sulfites === 'no') { %>
+            <h6><span data-translate="only_grapes"></span></h6>
+        <% } else { %>
+            <h6><span data-translate="grapes_sulfites"></span></h6>
+        <% } %>
+        <h5 style="color: Maroon;"><span data-translate="alergens"></span></h5>
+        <h6 style="color: Maroon;"><span data-translate="contains_sulfites"></span></h6>
+            
+            <div style="margin-top: 20px;">
+    <h5><span data-translate="label_info"></span></h5>
+    <div class="text-frame" style="border: 1px solid #ddd; border-radius: 10px; padding: 10px; background-color: #fff;">
+        <%= text %>     
+    </div>
+    
+    
+</div>
+
+      
+      </div>
+    </div>
+    
+       <p>Created by AGROLOG</p>
+
+<script>
+  // Function to change the language and update the content
+  function changeLanguage(language) {
+    // Define translations for each language for static fields
+    const translations = {
+      'en': {
+        // English translations
+        'brand': 'Brand:',
+        'product': 'Product:',
+        'produced_in': 'Produced in:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Added sulfites:',
+        'alcohol': 'Alcohol ABV %:',
+        'energy_cal': 'Energy kCal per 100 ml:',
+        'energy_kj': 'Energy kJ per 100 ml:',
+        'fat': 'Fats:',
+        'carbs': 'Total Carbs per 100 ml:',
+        'sugar': 'Sugars per 100 ml:',
+        'protein': 'Proteins per 100 ml:',
+        'salt': 'Salts per 100 ml',
+        'ingredients': 'Ingredients:',
+        'only_grapes': 'Only Grapes.',
+        'grapes_sulfites': 'Grapes and Potasium Metabisulfite.<%= ingredients %>',
+        'alergens': 'Alergens:',
+        'contains_sulfites': 'Contains Sulfites',
+        'label_info': 'Additional Information:'
+        // Add other translations for English
+      },
+
+      'bg': {
+        // Bulgarian translations
+        'brand': 'Име на марката:',
+        'product': 'Продукт:',
+        'produced_in': 'Произведено в:',
+        'vintage': 'Година на производство:',
+        'lot': 'ЛОТ:',
+        'added_sulfites': 'Добавени сулфити:',
+        'alcohol': 'Алкохол по обем (%):',
+        'energy_cal': 'Енергия kCal на 100 ml:',
+        'energy_kj': 'Енергия килоджаул на 100 ml:',
+        'fat': 'Мазнини:',
+        'carbs': 'Общо въглехидрати на 100 мл:',
+        'sugar': 'Захар g/100ml:',
+        'protein': 'Белтъчини на 100 мл:',
+        'salt': 'Сол на 100 мл:',
+        'ingredients': 'съставки:',
+        'only_grapes': 'Само грозде',
+        'grapes_sulfites': 'Грозде и калиев метабисулфит. <%= ingredients %>',
+        'alergens': 'Алергени:',
+        'contains_sulfites': 'Съдържа сулфити',
+        'label_info': 'Допълнителна информация:'
+        // Add other translations for English
+      },
+
+      'hr': {
+        // Croatian translations
+        'brand': 'Marka:',
+        'product': 'Proizvod:',
+        'produced_in': 'Proizvedeno u:',
+        'vintage': 'Berba:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Dodani sulfiti:',
+        'alcohol': 'Alkohol ABV %:',
+        'energy_cal': 'Energija kCal na 100 ml:',
+        'energy_kj': 'Energija u KJ na 100 ml:',
+        'fat': 'Debelo:',
+        'carbs': 'Ukupno ugljikohidrati na 100 ml:',
+        'sugar': 'Šećeri na 100 ml:',
+        'protein': 'Proteini na 100 ml:',
+        'salt': 'Sol na 100 ml:',
+        'ingredients': 'Sastojci:',
+        'only_grapes': 'Samo grožđe',
+        'grapes_sulfites': 'Grožđe i kalijev metabisulfit. <%= ingredients %>',
+        'alergens': 'Alergeni:',
+        'contains_sulfites': 'Sadrži sulfite',
+        'label_info': 'Dodatne informacije:'
+        // Add other translations for English
+      },
+      
+      'cz': {
+        // Czech translations
+        'brand': 'Brand:',
+        'product': 'Produkt:',
+        'produced_in': 'Vyrobeno v:',
+        'vintage': 'Ročník:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Přidané siřičitany:',
+        'alcohol': 'Procento alk.:',
+        'energy_cal': 'Energetická hodnota kCal na 100 ml:',
+        'energy_kj': 'Energetická hodnota kJ na 100 ml:',
+        'fat': 'Tuky:',
+        'carbs': 'Celkový počet sacharidů na 100 ml:',
+        'sugar': 'Cukry na 100 ml:',
+        'protein': 'Proteiny na 100 ml:',
+        'salt': 'Sůl na 100 ml',
+        'ingredients': 'Ingredience:',
+        'only_grapes': 'Pouze hrozny',
+        'grapes_sulfites': 'Hrozny a metabisulfit draselný. <%= ingredients %>',
+        'alergens': 'Alergeny:',
+        'contains_sulfites': 'Obsahuje siřičitany',
+        'label_info': 'Další informace:'
+        // Add other translations for English
+      },
+      
+      'da': {
+        // Danish translations
+        'brand': 'Brand:',
+        'product': 'Produkt:',
+        'produced_in': 'Produceret i:',
+        'vintage': 'Årgang:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Tilføjede sulfitter:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energi kCal pr. 100ml:',
+        'energy_kj': 'Energi KJ pr. 100ml:',
+        'fat': 'Fedtstoffer:',
+        'carbs': 'Samlede kulhydrater pr. 100 ml:',
+        'sugar': 'Sukker pr. 100 ml:',
+        'protein': 'Proteiner pr. 100 ml:',
+        'salt': 'Salt pr. 100 ml',
+        'ingredients': 'Ingredienser:',
+        'only_grapes': 'Kun druer',
+        'grapes_sulfites': 'Druer og kaliummetabisulfit. <%= ingredients %>',
+        'alergens': 'Alergener:',
+        'contains_sulfites': 'Indeholder sulfitter',
+        'label_info': 'Yderligere oplysninger:'
+        // Add other translations for English
+      },
+      
+       'nl': {
+        // Dutch translations
+        'brand': 'Merk:',
+        'product': 'Product:',
+        'produced_in': 'Geproduceerd in:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Sulfieten toegevoegd:',
+        'alcohol': 'Alcohol ABV %',
+        'energy_cal': 'Energie kCal pr. 100ml:',
+        'energy_kj': 'Energie KJ pr. 100ml:',
+        'fat': 'Vetten:',
+        'carbs': 'Totaal koolhydraten per 100 ml:',
+        'sugar': 'Suikers per 100ml:',
+        'protein': 'Eiwitten per 100ml:',
+        'salt': 'Zout per 100 ml',
+        'ingredients': 'Ingrediënten:',
+        'only_grapes': 'Alleen druiven',
+        'grapes_sulfites': 'Druiven en kaliummetabisulfiet. <%= ingredients %>',
+        'alergens': 'Allergenen:',
+        'contains_sulfites': 'Bevat sulfieten',
+        'label_info': 'Extra informatie:'
+        // Add other translations for English
+      },
+      
+       'et': {
+        // Estonian translations
+        'brand': 'Bränd:',
+        'product': 'Toode:',
+        'produced_in': 'Toodetud aastal:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Lisatud sulfitid:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energia kCal 100 ml kohta:',
+        'energy_kj': 'Energia kJ 100 ml kohta:',
+        'fat': 'Rasvad:',
+        'carbs': 'Süsivesikud kokku 100 ml kohta:',
+        'sugar': 'Suhkrud 100 ml kohta:',
+        'protein': 'Valgud 100 ml kohta:',
+        'salt': 'Sool 100 ml kohta',
+        'ingredients': 'Koostisained:',
+        'only_grapes': 'Ainult viinamarjad',
+        'grapes_sulfites': 'Viinamarjad ja kaaliummetabisulfit. <%= ingredients %>',
+        'alergens': 'Allergeenid:',
+        'contains_sulfites': 'Sisaldab sulfiteid',
+        'label_info': 'Lisainformatsioon:'
+        // Add other translations for English
+      },
+      
+        'fi': {
+        // Finnish translations
+        'brand': 'Brändi:',
+        'product': 'Tuote:',
+        'produced_in': 'Tuotettu vuonna:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Lisätty sulfiitteja:',
+        'alcohol': 'Alkoholi ABV %',
+        'energy_cal': 'Energia kCal per 100 ml:',
+        'energy_kj': 'Energia kJ per 100 ml:',
+        'fat': 'Rasvat:',
+        'carbs': 'Hiilihydraatteja yhteensä 100 ml:ssa:',
+        'sugar': 'Sokerit per 100 ml:',
+        'protein': 'Proteiinia per 100 ml:',
+        'salt': 'Suola per 100 ml',
+        'ingredients': 'Ainesosat:',
+        'only_grapes': 'Vain viinirypäleet',
+        'grapes_sulfites': 'Rypäleet ja kaliummetabisulfiitti. <%= ingredients %>',
+        'alergens': 'Allergeenit:',
+        'contains_sulfites': 'Sisältää sulfiitteja',
+        'label_info': 'lisäinformaatio:'
+        // Add other translations for English
+      },
+      
+        'fr': {
+        // French translations
+        'brand': 'Markue:',
+        'product': 'Produit:',
+        'produced_in': 'Produit en:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Sulfites ajoutés:',
+        'alcohol': 'Alcool ABV %',
+        'energy_cal': 'Énergie kCal pour 100 ml:',
+        'energy_kj': 'Énergie kJ pour 100 ml:',
+        'fat': 'Graisses:',
+        'carbs': 'Total de glucides par 100 ml:',
+        'sugar': 'Sucres pour 100 ml:',
+        'protein': 'Protéines par 100 ml:',
+        'salt': 'Sel pour 100 ml',
+        'ingredients': 'Ingrédients:',
+        'only_grapes': 'Seulement des raisins',
+        'grapes_sulfites': 'Raisins et métabisulfite de potassium. <%= ingredients %>',
+        'alergens': 'Alergènes:',
+        'contains_sulfites': 'Contient des sulfites',
+        'label_info': 'Informations Complémentaires:'
+        // Add other translations for English
+      },
+      
+        'de': {
+        // German translations
+        'brand': 'Marke:',
+        'product': 'Produkt:',
+        'produced_in': 'Produziert in:',
+        'vintage': 'Jahrgang:',
+        'lot': 'WARENPARTIE:',
+        'added_sulfites': 'Sulfite hinzugefügt:',
+        'alcohol': 'Alkoholgehalt %',
+        'energy_cal': 'Energie kCal pro 100 ml:',
+        'energy_kj': 'Energie kJ pro 100 ml:',
+        'fat': 'Fette:',
+        'carbs': 'Gesamtkohlenhydrate pro 100 ml:',
+        'sugar': 'Zucker pro 100 ml:',
+        'protein': 'Proteine pro 100 ml:',
+        'salt': 'Salz pro 100 ml',
+        'ingredients': 'Zutaten:',
+        'only_grapes': 'Nur Trauben',
+        'grapes_sulfites': 'Trauben und Kaliummetabisulfit. <%= ingredients %>',
+        'alergens': 'Allergene:',
+        'contains_sulfites': 'Enthält Sulfite',
+        'label_info': 'Weitere Informationen:'
+        // Add other translations for English
+      },
+      
+        'el': {
+        // Greek translations
+        'brand': 'Μάρκα:',
+        'product': 'Προϊόν:',
+        'produced_in': 'Παράγεται σε:',
+        'vintage': 'Τρυγητός:',
+        'lot': 'ΠΑΡΤΙΔΑ:',
+        'added_sulfites': 'Προστέθηκαν θειώδη:',
+        'alcohol': 'Αλκοόλ ABV %',
+        'energy_cal': 'Ενέργεια kCal ανά 100ml:',
+        'energy_kj': 'Ενέργεια kJ ανά 100ml:',
+        'fat': 'Λίπη:',
+        'carbs': 'Συνολικοί υδατάνθρακες ανά 100 ml:',
+        'sugar': 'Ζάχαρα ανά 100 ml:',
+        'protein': 'Πρωτεΐνες ανά 100 ml:',
+        'salt': 'Αλάτι ανά 100 ml',
+        'ingredients': 'Συστατικά:',
+        'only_grapes': 'Μόνο σταφύλια',
+        'grapes_sulfites': 'Σταφύλια και Μεταδιθειώδες Κάλιο. <%= ingredients %>',
+        'alergens': 'Αλλεργιογόνα:',
+        'contains_sulfites': 'Περιέχει θειώδη',
+        'label_info': 'Επιπλέον πληροφορίες:'
+        // Add other translations for English
+      },
+      
+        'hu': {
+        // Hungarian translations
+        'brand': 'Márka:',
+        'product': 'Termék:',
+        'produced_in': 'ban gyártva:',
+        'vintage': 'Szüret:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Hozzáadott szulfitok:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energia kCal 100 ml-re:',
+        'energy_kj': 'Energia kJ 100 ml-re:',
+        'fat': 'Zsírok:',
+        'carbs': 'Összes szénhidrát 100 ml-ben:',
+        'sugar': 'Cukor 100 ml-ben:',
+        'protein': 'Fehérjék 100 ml-ben:',
+        'salt': 'Só 100 ml-re',
+        'ingredients': 'Hozzávalók:',
+        'only_grapes': 'Csak Szőlő',
+        'grapes_sulfites': 'Szőlő és kálium-metabiszulfit. <%= ingredients %>',
+        'alergens': 'Allergének:',
+        'contains_sulfites': 'Szulfitokat tartalmaz',
+        'label_info': 'további információ:'
+        // Add other translations for English
+      },
+      
+        'ga': {
+        // Irish translations
+        'brand': 'Branda:',
+        'product': 'Táirge:',
+        'produced_in': 'Léirithe i:',
+        'vintage': 'Seanré:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Sulfites Curtha Leis:',
+        'alcohol': 'Alcól ABV %',
+        'energy_cal': 'Fuinneamh kCal in aghaidh an 100ml:',
+        'energy_kj': 'Fuinneamh kJ in aghaidh an 100ml:',
+        'fat': 'Saillte:',
+        'carbs': 'Carbs Iomlán in aghaidh an 100ml:',
+        'sugar': 'Siúcraí in aghaidh 100ml:',
+        'protein': 'Próitéiní in aghaidh an 100 ml:',
+        'salt': 'Salann in aghaidh 100ml',
+        'ingredients': 'Comhábhair:',
+        'only_grapes': 'Fíonchaora amháin',
+        'grapes_sulfites': 'Fíonchaora agus Metabisulfite Potaisiam. <%= ingredients %>',
+        'alergens': 'ailléirginí:',
+        'contains_sulfites': 'Tá Sulfítí ann',
+        'label_info': 'eolas breise:'
+        // Add other translations for English
+      },
+      
+        'it': {
+        // Italian translations
+        'brand': 'Marca:',
+        'product': 'Prodotto:',
+        'produced_in': 'Prodotto in:',
+        'vintage': 'Annata:',
+        'lot': 'LOTTO:',
+        'added_sulfites': 'Solfiti aggiunti:',
+        'alcohol': 'Alcool ABV %',
+        'energy_cal': 'Energia kCal per 100ml:',
+        'energy_kj': 'Energia KJ per 100ml:',
+        'fat': 'Grassi:',
+        'carbs': 'Carboidrati totali per 100 ml:',
+        'sugar': 'Zuccheri per 100ml:',
+        'protein': 'Proteine per 100ml:',
+        'salt': 'Sale ogni 100 ml',
+        'ingredients': 'Ingredienti:',
+        'only_grapes': 'Solo Uva',
+        'grapes_sulfites': 'Uva e metabisolfito di potassio. <%= ingredients %>',
+        'alergens': 'Allergeni:',
+        'contains_sulfites': 'Contiene solfiti',
+        'label_info': 'Informazioni aggiuntive:'
+        // Add other translations for English
+      },
+      
+        'lv': {
+        // Latvian translations
+        'brand': 'Zīmols:',
+        'product': 'Produkts:',
+        'produced_in': 'Ražots:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Pievienoti sulfīti:',
+        'alcohol': 'Alkohols ABV %',
+        'energy_cal': 'Enerģijas kCal uz 100ml:',
+        'energy_kj': 'Enerģija KJ uz 100ml:',
+        'fat': 'Tauki:',
+        'carbs': 'Kopējais ogļhidrātu daudzums uz 100 ml:',
+        'sugar': 'Cukuri uz 100 ml:',
+        'protein': 'Olbaltumvielas uz 100 ml:',
+        'salt': 'Sāls uz 100 ml',
+        'ingredients': 'Sastāvdaļas:',
+        'only_grapes': 'Tikai vīnogas',
+        'grapes_sulfites': 'Vīnogas un kālija metabisulfīts. <%= ingredients %>',
+        'alergens': 'Alergēni:',
+        'contains_sulfites': 'Satur sulfītus',
+        'label_info': 'Papildus informācija:'
+        // Add other translations for English
+      },
+      
+        'lt': {
+        // Lithuanian translations
+        'brand': 'Prekės ženklas:',
+        'product': 'Produktas:',
+        'produced_in': 'Pagaminta m:',
+        'vintage': 'Vintažinis:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Pridėta sulfitų:',
+        'alcohol': 'Alkoholis ABV %',
+        'energy_cal': 'Energijos kCal 100 ml:',
+        'energy_kj': 'Energija KJ 100 ml:',
+        'fat': 'Riebalai:',
+        'carbs': 'Bendras angliavandenių kiekis 100 ml:',
+        'sugar': 'Cukrus 100 ml:',
+        'protein': 'Baltymų kiekis 100 ml:',
+        'salt': 'Druska 100 ml',
+        'ingredients': 'Ingridientai:',
+        'only_grapes': 'Tik vynuogės',
+        'grapes_sulfites': 'Vynuogės ir kalio metabisulfitas. <%= ingredients %>',
+        'alergens': 'Alergenai:',
+        'contains_sulfites': 'Sudėtyje yra sulfitų',
+        'label_info': 'Papildoma informacija:'
+        // Add other translations for English
+      },
+     
+        'mt': {
+        // Maltese translations
+        'brand': 'Brand:',
+        'product': 'Prodott:',
+        'produced_in': 'Prodott fi:',
+        'vintage': 'Vintage:',
+        'lot': 'LOTT:',
+        'added_sulfites': 'Sulfiti miżjuda:',
+        'alcohol': 'Alkoħol ABV %',
+        'energy_cal': 'Enerġija kCal għal kull 100ml:',
+        'energy_kj': 'Enerġija KJ għal kull 100ml:',
+        'fat': 'Xaħmijiet:',
+        'carbs': 'Karboidrati totali għal kull 100ml:',
+        'sugar': 'Zokkor għal kull 100ml:',
+        'protein': 'Proteini għal kull 100ml:',
+        'salt': 'Melħ għal kull 100ml',
+        'ingredients': 'Ingredjenti:',
+        'only_grapes': 'Għeneb biss',
+        'grapes_sulfites': 'Għeneb u Metabisulfite tal-Potasju. <%= ingredients %>',
+        'alergens': 'Allerġeni:',
+        'contains_sulfites': 'Fih is-sulfiti',
+        'label_info': 'Informazzjoni addizzjonali:'
+        // Add other translations for English
+      },
+         
+        'pl': {
+        // Polish translations
+        'brand': 'Marka:',
+        'product': 'Produkt:',
+        'produced_in': 'Wyprodukowano w:',
+        'vintage': 'Winobranie:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Dodano siarczyny:',
+        'alcohol': 'Alkohol %',
+        'energy_cal': 'Energia kCal na 100ml:',
+        'energy_kj': 'Energia KJ na 100ml:',
+        'fat': 'Tłuszcze:',
+        'carbs': 'Suma węglowodanów na 100 ml:',
+        'sugar': 'Sól na 100ml:',
+        'protein': 'Białka w 100ml:',
+        'salt': 'Zout per 100 ml',
+        'ingredients': 'Składniki:',
+        'only_grapes': 'Tylko winogrona',
+        'grapes_sulfites': 'Winogrona i pirosiarczyn potasu. <%= ingredients %>',
+        'alergens': 'Alergeny:',
+        'contains_sulfites': 'Zawiera siarczyny',
+        'label_info': 'Dodatkowe informacje:'
+        // Add other translations for English
+      },
+      
+        'pt': {
+        // Portuguese translations
+        'brand': 'Marka:',
+        'product': 'Produtow:',
+        'produced_in': 'Produzito em:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Sulfitos Adicionados:',
+        'alcohol': 'Alcool ABV %',
+        'energy_cal': 'Energia kCal por 100ml:',
+        'energy_kj': 'Energia KJ por 100ml:',
+        'fat': 'Gorduras:',
+        'carbs': 'Total de carboidratos por 100ml:',
+        'sugar': 'Açúcares por 100ml:',
+        'protein': 'Proteínas por 100ml:',
+        'salt': 'Sal por 100ml:',
+        'ingredients': 'Ingredientes:',
+        'only_grapes': 'Apenas uvas',
+        'grapes_sulfites': 'Uvas e Metabissulfito de Potássio. <%= ingredients %>',
+        'alergens': 'Alérgenos:',
+        'contains_sulfites': 'Contém Sulfitos',
+        'label_info': 'Informações adicionais:'
+        // Add other translations for English
+      },
+          
+        'ro': {
+        // Romanian translations
+        'brand': 'Marka:',
+        'product': 'Produs:',
+        'produced_in': 'Produs in:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Sulfiti adăugati:',
+        'alcohol': 'Alcool ABV %',
+        'energy_cal': 'Energie kCal la 100ml:',
+        'energy_kj': 'Energie KJ la 100ml:',
+        'fat': 'Grasimi:',
+        'carbs': ' Total de carbohidrați la 100 ml:',
+        'sugar': 'Zaharuri la 100 ml:',
+        'protein': 'Proteine la 100 ml:',
+        'salt': 'Sare la 100 ml',
+        'ingredients': 'Ingrediente:',
+        'only_grapes': 'Doar struguri',
+        'grapes_sulfites': 'Struguri și metabisulfit de potasiu. <%= ingredients %>',
+        'alergens': 'Alergeni:',
+        'contains_sulfites': 'Conține sulfiți',
+        'label_info': 'Informații suplimentare:'
+        // Add other translations for English
+      },
+      
+        'sk': {
+        // Slovak translations
+        'brand': 'Značka:',
+        'product': 'Produkt:',
+        'produced_in': 'Vyrobené v:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Pridané siričitany:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energetická hodnota kCal na 100 ml:',
+        'energy_kj': 'Energetická hodnota kJ na 100 ml:',
+        'fat': 'Tuky:',
+        'carbs': 'Celkový počet sacharidov na 100 ml:',
+        'sugar': 'Cukry na 100 ml:',
+        'protein': 'Bielkoviny na 100 ml:',
+        'salt': 'Soľ na 100 ml',
+        'ingredients': 'Ingrediencie:',
+        'only_grapes': 'Iba hrozno',
+        'grapes_sulfites': 'Hrozno a metabisulfit draselný. <%= ingredients %>',
+        'alergens': 'Alergény:',
+        'contains_sulfites': 'Obsahuje siričitany',
+        'label_info': 'Ďalšie informácie:'
+        // Add other translations for English
+      },
+
+        'sl': {
+        // Slovenian translations
+        'brand': 'Znamka:',
+        'product': 'Izdelek:',
+        'produced_in': 'Proizvedeno v:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Dodani sulfiti:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energija kCal na 100 ml:',
+        'energy_kj': 'Energija kJ na 100 ml:',
+        'fat': 'Maščobe:',
+        'carbs': 'Skupni ogljikovi hidrati na 100 ml:',
+        'sugar': 'Sladkorji na 100 ml:',
+        'protein': 'Beljakovine na 100 ml:',
+        'salt': 'Sol na 100 ml',
+        'ingredients': 'Sestavine:',
+        'only_grapes': 'Samo grozdje',
+        'grapes_sulfites': 'Grozdje in kalijev metabisulfit. <%= ingredients %>',
+        'alergens': 'Alergeni:',
+        'contains_sulfites': 'Vsebuje sulfite',
+        'label_info': 'Dodatne informacije:'
+        // Add other translations for English
+      },
+        
+        'es': {
+        // Spanish translations
+        'brand': 'Marca:',
+        'product': 'Prodocto:',
+        'produced_in': 'Producido in:',
+        'vintage': 'Vintage:',
+        'lot': 'LOTE:',
+        'added_sulfites': 'Sulfitos añadidos:',
+        'alcohol': '% de alcohol alcohólico',
+        'energy_cal': 'Energía kCal por 100ml:',
+        'energy_kj': 'Energía kK por 100ml:',
+        'fat': 'Grasas:',
+        'carbs': 'Carbohidratos totales por 100 ml:',
+        'sugar': 'Azúcares por 100ml:',
+        'protein': 'Proteínas por 100ml:',
+        'salt': 'Sal por 100ml:',
+        'ingredients': 'Ingredientes:',
+        'only_grapes': 'Solo Uvas',
+        'grapes_sulfites': 'Uvas y Metabisulfito de Potasio. <%= ingredients %>',
+        'alergens': 'Alérgenos:',
+        'contains_sulfites': 'Contiene sulfitos',
+        'label_info': 'información adicional:'
+        // Add other translations for English
+      },
+          
+        'sv': {
+        // Swedish translations
+        'brand': 'varumärke:',
+        'product': 'Produkt:',
+        'produced_in': 'Tillverkad i:',
+        'vintage': 'Vintage:',
+        'lot': 'LOT:',
+        'added_sulfites': 'Tillsatt sulfiter:',
+        'alcohol': 'Alkohol ABV %',
+        'energy_cal': 'Energi kCal per 100ml:',
+        'energy_kj': 'Energi KJ per 100ml:',
+        'fat': 'Fetter:',
+        'carbs': 'Totalt kolhydrater per 100 ml:',
+        'sugar': 'Socker per 100 ml:',
+        'protein': 'Proteiner per 100 ml:',
+        'salt': 'Salt per 100 ml',
+        'ingredients': 'Ingredienser:',
+        'only_grapes': 'Endast vindruvor',
+        'grapes_sulfites': 'Vindruvor och kaliummetabisulfit. <%= ingredients %>',
+        'alergens': 'Alergener:',
+        'contains_sulfites': 'Innehåller sulfiter',
+        'label_info': 'ytterligare information:'
+        // Add other translations for English
+      }
+      
+      // Add translations for other languages
+      // Example: 'fr': { 'brand': 'Translation in French', ... }
+    };
+
+    // Get all elements that need translation
+    const elements = document.querySelectorAll('[data-translate]');
+
+    // Loop through each element and update its content
+    elements.forEach(element => {
+      const key = element.getAttribute('data-translate');
+      if (translations[language] && translations[language][key]) {
+        element.textContent = translations[language][key];
+      }
+    });
+  }
+  
+  
+</script>
+
+
+<script>
+  // Function to set the default language as selected
+  window.onload = function() {
+    // Get the dropdown element
+    var dropdown = document.getElementById("languageDropdown");
+    
+    // Set English as the default selected language
+    dropdown.value = "en";
+    
+    // Call the changeLanguage function with the default language
+    changeLanguage('en');
+  };
+</script>
+
+
+
+<%- include('partials/footer') %>
+
+
+
+
